@@ -1,0 +1,302 @@
+{
+  "managers": {
+    "WinGet": {
+      "file": "winget.png"
+    },
+    "Scoop": {
+      "file": "scoop.svg"
+    },
+    "Chocolatey": {
+      "file": "chocolatey.svg"
+    },
+    "APT": {
+      "file": "apt.png"
+    },
+    "DPKG": {
+      "file": "dpkg.svg"
+    },
+    "DNF": {
+      "file": "dnf.png"
+    },
+    "Pacman": {
+      "file": "arch.png"
+    },
+    "RPM": {
+      "file": "rpm.svg"
+    },
+    "Homebrew": {
+      "file": "homebrew.svg"
+    },
+    "mas": {
+      "wordmark": "mas"
+    },
+    "Nix": {
+      "file": "nix.svg"
+    },
+    "mise": {
+      "file": "mise.svg"
+    },
+    "asdf": {
+      "wordmark": "asdf"
+    },
+    "npm": {
+      "file": "npm.svg"
+    },
+    "pnpm": {
+      "file": "pnpm.svg",
+      "dark": "pnpm-dark.svg"
+    },
+    "Yarn": {
+      "file": "yarn.svg"
+    },
+    "Bun": {
+      "file": "bun.svg"
+    },
+    "Deno": {
+      "file": "deno.svg"
+    },
+    "pip": {
+      "file": "python.svg"
+    },
+    "pipx": {
+      "file": "pipx.svg"
+    },
+    "uv": {
+      "file": "uv.svg"
+    },
+    "Poetry": {
+      "file": "poetry.svg"
+    },
+    "Conda": {
+      "file": "conda.png"
+    },
+    "Pipenv": {
+      "file": "pipenv.png"
+    },
+    "Cargo": {
+      "file": "cargo.png"
+    },
+    "rustup": {
+      "file": "rustup.svg"
+    },
+    "Go Modules": {
+      "file": "go.svg"
+    },
+    "Maven": {
+      "file": "maven.svg"
+    },
+    "Gradle": {
+      "file": "gradle.png"
+    },
+    "NuGet": {
+      "file": "nuget.svg"
+    },
+    "dotnet tool": {
+      "file": "dotnet.svg"
+    },
+    "Composer": {
+      "file": "composer.png"
+    },
+    "RubyGems": {
+      "file": "rubygems.svg"
+    },
+    "Bundler": {
+      "file": "bundler.png"
+    },
+    "vcpkg": {
+      "file": "vcpkg.svg"
+    },
+    "Conan": {
+      "file": "conan.png"
+    },
+    "Dart Pub": {
+      "file": "pub.png"
+    }
+  },
+  "runtimes": {
+    "Node.js": { "file": "nodejs.svg" }
+  },
+  "systems": {
+    "windows": {
+      "file": "windows-logo.svg"
+    },
+    "debian": {
+      "file": "debian.png"
+    },
+    "ubuntu": {
+      "file": "ubuntu.png"
+    },
+    "arch": {
+      "file": "arch.png"
+    },
+    "fedora": {
+      "file": "fedora.ico"
+    }
+  },
+  "sources": {
+    "nodejs.svg": {
+      "url": "https://nodejs.org/static/logos/jsIconGreen.svg",
+      "sha256": "3c88b1a2261132b11d242fe8831525be051450e1149c965d5a5f1ded63e9b50d"
+    },
+    "winget.png": {
+      "url": "https://raw.githubusercontent.com/microsoft/winget-cli/master/.github/images/WindowsPackageManager_Assets/ICO/PNG/_256.png",
+      "sha256": "710784cbf082b8c77710f02a3b030e079ff2d6fce182a38eaa7acf73b75ed84f"
+    },
+    "scoop.svg": {
+      "url": "https://scoop.sh/logo/scoop.svg",
+      "sha256": "22258bb2b35e676bd7b6be0394ac3dfbf56e69aa23372ab0e7b7bbb5c4f186fe"
+    },
+    "chocolatey.svg": {
+      "url": "https://img.chocolatey.org/logos/chocolatey-icon.svg",
+      "sha256": "021fd23b3401dcfa46889806138aeb6911fd975380ae3f917df1736c4791adc2"
+    },
+    "apt.png": {
+      "url": "https://packages.debian.org/Pics/openlogo-50.png",
+      "sha256": "98aaf19e600b3bb320987e1743dffbbf3cfe3b0317c4a8007cf982af5692f442"
+    },
+    "python.svg": {
+      "url": "https://www.pypa.io/en/latest/_static/py.svg",
+      "sha256": "5865be8bcc0af888594903ea0112f6c8d923c5726c4081e8c856110cc7339cef"
+    },
+    "dpkg.svg": {
+      "url": "https://www.dpkg.org/deb-logo.svg",
+      "sha256": "b25dcaae1d000867179423c881e9115a0ddc5b804cf59ca0f86c2d7cbc38582b"
+    },
+    "rpm.svg": {
+      "url": "https://rpm.org/images/RPM_Logo.svg",
+      "sha256": "5e50c46eb6f2e14ed0d1566647d1c21210ada6b7c40b7169665054c610cf08c3"
+    },
+    "homebrew.svg": {
+      "url": "https://brew.sh/assets/img/homebrew.svg",
+      "sha256": "bba1a571d233ebbbf1f27bb282b5f1146d3d2a347f17d8b8f6ce189d0f671449"
+    },
+    "nix.svg": {
+      "url": "https://nix.dev/manual/nix/stable/favicon.svg",
+      "sha256": "b26d9c86861113cb82eff9d78f88f7932facab05f0e202ce6eb54af1c62c9256"
+    },
+    "mise.svg": {
+      "url": "https://mise.jdx.dev/favicon.svg",
+      "sha256": "5840deb18468062ffbd8159c813607468cbbc36512bbb85a4aba6f75f30e5815"
+    },
+    "npm.svg": {
+      "url": "https://raw.githubusercontent.com/npm/logos/master/npm%20logo/npm-logo-red.svg",
+      "sha256": "9213bc30403a9b536fe4c9e0b3c713f043433055a0bbcab62c83b26b18a0dcf8"
+    },
+    "pnpm.svg": {
+      "url": "https://pnpm.io/docs-assets/12.x/img/logos/pnpm-standard-no-text.svg",
+      "sha256": "94a665893839b1e13325df98ceb40fd5193b6c56ba695abd415677f493e9fb5c"
+    },
+    "pnpm-dark.svg": {
+      "url": "https://pnpm.io/docs-assets/12.x/img/logos/pnpm-light-no-text.svg",
+      "sha256": "803a44f9ad010770ee3de60a629852b5aecebb7a9657a95bf777351d0f38f8eb"
+    },
+    "yarn.svg": {
+      "url": "https://raw.githubusercontent.com/yarnpkg/assets/master/yarn-kitten-circle.svg",
+      "sha256": "683406caba9c47fb2ea29e6ffe7fc951da41e6678e40100acb7d62073a7c64a3"
+    },
+    "bun.svg": {
+      "url": "https://bun.sh/logo.svg",
+      "sha256": "6395a2d7c1700c4397d0f0bf0ad466b6d01787dc22ad0a17cb0e1d45c31463a8"
+    },
+    "deno.svg": {
+      "url": "https://deno.com/logo.svg",
+      "sha256": "a5cfe0f55496ac3ccb2ad8413757304371316f14344324507ea2aee5533b2a37"
+    },
+    "pipx.svg": {
+      "url": "https://pipx.pypa.io/stable/_static/logo.svg",
+      "sha256": "f074abf3fecba27bd353ba671587bb1014b143cc32748929ff5b05b1f0e36e12"
+    },
+    "uv.svg": {
+      "url": "https://docs.astral.sh/uv/assets/logo-letter.svg",
+      "sha256": "fc5aeabf925cbdaba99f4e86635eeef2d47a5ecd715d7994490ef9082fd12bfb"
+    },
+    "poetry.svg": {
+      "url": "https://python-poetry.org/images/logo-origami.svg",
+      "sha256": "2026941fe675c44d5678fb0bff68c4b448bcc4909fba8a924dea71781e2b6408"
+    },
+    "conda.png": {
+      "url": "https://avatars.githubusercontent.com/u/6392739?s=280&v=4",
+      "sha256": "eea589830a1352ed27b58fc34999b2d9d275c2bc4ddcbe214c7066a06ae2738f"
+    },
+    "pipenv.png": {
+      "url": "https://pipenv.pypa.io/en/latest/_static/pipenv.png",
+      "sha256": "fab9857335a0daaeb0a533e9ed321d05d2eb41284c7538ce6dddba5f0de3a9b9"
+    },
+    "cargo.png": {
+      "url": "https://doc.rust-lang.org/cargo/images/Cargo-Logo-Small.png",
+      "sha256": "b049b899f6e55fbbd9a80a31a44c7689068b1ac7050ec5a1a6d425e50cfde69f"
+    },
+    "rustup.svg": {
+      "url": "https://rust-lang.org/logos/rust-logo-blk.svg",
+      "sha256": "6d6e0fd29e2015bec5ca9bdbdc11ede1e84fb792c560599b58e564346825a229"
+    },
+    "go.svg": {
+      "url": "https://go.dev/images/go-logo-blue.svg",
+      "sha256": "c89d8c4a31dd4f6487e69bc3bdb6585a52466a393f6e8d863bfc1a0189bc213c"
+    },
+    "maven.svg": {
+      "url": "https://maven.apache.org/images/logos/MavenLogoLeaf.svg",
+      "sha256": "77810f3c07c543130ad2c5f45a04f107710b476a3bd77608c1ce10bd24b76553"
+    },
+    "gradle.png": {
+      "url": "https://gradle.org/assets/icon/apple-touch-icon.png",
+      "sha256": "e7c963c0806ddbdf983a83663232c5480edb99a243a560ab7930e4f2b452797b"
+    },
+    "nuget.svg": {
+      "url": "https://raw.githubusercontent.com/NuGet/Media/main/Images/MainLogo/Vector/nuget.svg",
+      "sha256": "10b26790266ccb45d89f5af201ace89c69d3c258225bf6d6de996f800d1759e5"
+    },
+    "dotnet.svg": {
+      "url": "https://raw.githubusercontent.com/dotnet/brand/main/logo/dotnet-logo.svg",
+      "sha256": "f222062c4f59b7864163bd54d24fafc40f1e2f2513672e50bc08e5025d73e4e5"
+    },
+    "composer.png": {
+      "url": "https://getcomposer.org/img/logo-composer-transparent.png",
+      "sha256": "f4453619b2284cee960a502bdc08ca0863baa2770b6d010f3995a8a8c3987697"
+    },
+    "rubygems.svg": {
+      "url": "https://rubygems.org/rubygems_logo.svg",
+      "sha256": "bae5ef85e46d43efc9b4a61996d13d95a88936eb33127854d6f73003f7e6df1d"
+    },
+    "bundler.png": {
+      "url": "https://bundler.io/images/apple-touch-icon.png",
+      "sha256": "c9e843f5f1795f05f2f60d154842dc31036654899110cce12a6aed8db8c91225"
+    },
+    "vcpkg.svg": {
+      "url": "https://vcpkg.io/assets/mark/mark.svg",
+      "sha256": "3b7cdeb80a47a00c4fffd00ec62513b2b8ece11d220025c2416b9acdffcb22d9"
+    },
+    "conan.png": {
+      "url": "https://conan.io/favicon.png",
+      "sha256": "5d8a57a237420b07ea8540d04c0046dc98de4d699737b48229e553c9216af2bd"
+    },
+    "pub.png": {
+      "url": "https://raw.githubusercontent.com/dart-lang/pub-dev/master/static/img/apple-touch-icon.png",
+      "sha256": "e4b6ef54668b8af362dd0905e6e920808926b763fb5c63c4e6b2f0d87fa0c02c"
+    },
+    "windows-logo.svg": {
+      "url": "https://learn.microsoft.com/en-us/media/logos/logo_windows.svg",
+      "sha256": "0f6b74d8d8ede1ec0e454b3c6fcdfba65fbe989af9a49ad4ff0c498f4dc3afbb"
+    },
+    "debian.png": {
+      "url": "https://www.debian.org/logos/openlogo-nd-100.png",
+      "sha256": "92aad0be9b2be94420cfb6c1daf5985338e402110353b4fa051fb429f4cde2b8"
+    },
+    "ubuntu.png": {
+      "url": "https://assets.ubuntu.com/v1/f38b9c7e-COF%20apple-touch-icon.png",
+      "sha256": "2570d464cfa61f1b893ff8a5e91073be58cd34d88986adb7bc2ddfc4a2611f52"
+    },
+    "arch.png": {
+      "url": "https://archlinux.org/static/archlinux_common_style/apple-touch-icon-144x144.png",
+      "sha256": "013b7d01fd133b0f2637137ed64f0f0bacf5f2e68b66caef27a7518283c865b3"
+    },
+    "fedora.ico": {
+      "url": "https://fedoraproject.org/favicon.ico",
+      "sha256": "ac148e13d962c8ccc6fde3ea210118ca3b837d28301d66c6b2009a3628ce8408"
+    },
+    "dnf.png": {
+      "url": "https://rpm-software-management.github.io/dnf/logos/DNF_logo.png",
+      "sha256": "74b74a33c5ba6cc02410c35dcf1750f3e1025107f04dfc7c57e811137d64c581"
+    }
+  }
+}

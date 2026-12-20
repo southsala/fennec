@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 182" fill="none">
+ <defs>
+  <linearGradient id="sand" x2="0" y2="1"><stop stop-color="#ffe6ca"/><stop offset="1" stop-color="#fff6ec" stop-opacity="0"/></linearGradient>
+  <linearGradient id="fox" x1=".3" x2=".7" y2="1"><stop stop-color="#ffa548"/><stop offset="1" stop-color="#ef6d25"/></linearGradient>
+ </defs>
+ <circle cx="165" cy="50" r="30" fill="#ffdda6"/>
+ <path fill="#fff1df" d="M0 60Q29 63 69 84T160 85Q200 55 240 54V143H0"/>
+ <path fill="#ffe9d0" d="M0 106Q46 91 84 98C153 106 161 74 240 73V148H0"/>
+ <path fill="url(#sand)" d="M0 83C71 73 124 122 181 112Q220 110 240 92V182H0Z"/>
+ <g stroke="#f5c59b" stroke-width="1.6" stroke-linecap="round">
+  <path d="M36 41h28m-20-6h9m134 22h34m-19 6h8M25 133h13m57 15h21m34-4h20m8-9h9"/>
+  <path d="M74 54q5 0 7 4 1-5 6-6m7-10q4 0 5 3 1-4 5-5"/>
+ </g>
+ <path stroke="#f3ba88" stroke-width="5" stroke-linecap="round" d="M198 110V87m0 13q-8 0-8-5v-3m8 13q9 0 9-6v-4M31 105v-9m0 6q-5 0-5-5"/>
+ <ellipse cx="111" cy="129" rx="61" ry="5" fill="#efb27b" opacity=".4"/>
+ <path fill="url(#fox)" d="M95 129C93 113 99 105 107 95L111 83L131 91C137 100 134 110 130 116L131 126Q137 126 136 130Z"/>
+ <path fill="#fff7e8" d="M118 97Q127 107 121 116L126 130H131L132 116Q139 102 133 94"/>
+ <path fill="url(#fox)" d="M119 88C122 65 145 47 148 51Q151 69 138 89Z"/>
+ <path fill="#b94b24" d="M129 80Q134 66 145 56Q145 72 137 83Z"/>
+ <path fill="#ff913b" d="M111 94Q99 89 97 76Q91 56 96 46Q113 51 122 77Q139 76 142 89L152 93Q140 107 121 104Z"/>
+ <path fill="#c65b30" d="M111 87Q97 78 98 53Q111 64 117 81Z"/>
+ <path fill="#ffcca0" d="M110 86Q101 79 102 69L109 77 107 71 116 82Z"/>
+ <path fill="#fff6e8" d="M108 93Q119 88 131 94Q140 97 150 94Q140 106 124 105Z"/>
+ <path fill="#68351f" d="M147 92Q157 90 151 96Q147 97 147 92M131 88Q136 84 138 88Q135 91 131 88"/>
+ <path fill="url(#fox)" d="M112 124C84 126 78 96 53 106Q46 109 42 114Q56 110 68 121C78 131 105 138 116 129Q119 126 112 124"/>
+ <path fill="#fff9ee" d="M79 111Q60 97 42 114Q55 111 68 121L74 118 71 116 78 116 75 113Z"/>
+ <path stroke="#edac70" stroke-width="1.6" stroke-linecap="round" d="M156 126l-2-7m3 7 4-10m0 10 4-4M49 126l-3-4m4 3 2-5"/>
+</svg>

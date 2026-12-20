@@ -1,0 +1,140 @@
+.install-dialog,
+.fox-banner {
+  --dune-back: #ffdfad;
+  --dune: #ffcf97;
+  --dune-front: #ffb878;
+  --plant: #81a984;
+}
+.dark .install-dialog,
+.dark .fox-banner {
+  --dune-back: #514561;
+  --dune: #705263;
+  --dune-front: #8b5b55;
+  --plant: #70a89c;
+}
+.install-dialog [data-slot="dialog-header"] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  justify-content: center;
+  min-height: 112px;
+  padding: 20px 268px 20px 26px;
+  background: linear-gradient(
+    110deg,
+    var(--background),
+    color-mix(in srgb, var(--tint) 52%, var(--background)) 60%,
+    var(--tint)
+  );
+}
+.dark .install-dialog [data-slot="dialog-header"] {
+  background: linear-gradient(110deg, var(--background), #292637 70%, #38334e);
+}
+.install-art {
+  position: absolute;
+  width: 323px;
+  bottom: 0;
+  right: 0;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 19%);
+}
+.install-art img {
+  position: absolute;
+  width: 87px;
+  right: 103px;
+  bottom: 9px;
+  filter: drop-shadow(0 3px 3px #99421320);
+}
+.install-dialog [data-slot="dialog-panel"] {
+  padding: 20px 24px;
+}
+.install-icon {
+  --ink: var(--primary);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 11%, var(--background));
+}
+.install-icon[data-tone="logo"] {
+  background: var(--muted);
+}
+.install-icon[data-tone="violet"] {
+  --ink: light-dark(#7358bc, #bba1ff);
+}
+.install-icon[data-tone="teal"] {
+  --ink: light-dark(#0b8071, #64cbbb);
+}
+.install-icon[data-tone="amber"] {
+  --ink: light-dark(#ab6c14, #ffd07d);
+}
+.install-icon[data-tone="blue"] {
+  --ink: light-dark(#3775bb, #90c5ff);
+}
+.install-dialog .install-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px;
+  text-align: left;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.install-dialog .install-choice:hover {
+  background: color-mix(in srgb, var(--tint) 36%, var(--background));
+  border-color: color-mix(in srgb, var(--primary) 42%, var(--border));
+}
+.install-dialog .install-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 8px;
+  border-radius: 10px;
+}
+.install-dialog .install-row:hover {
+  background: var(--sidebar);
+}
+.install-dialog .install-command {
+  color: var(--text);
+  background: var(--muted);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: var(--text-caption);
+}
+.install-dialog [data-slot="dialog-footer"] {
+  padding: 14px 24px;
+  background: var(--sidebar);
+}
+@media (max-height: 650px) {
+  .install-dialog [data-slot="dialog-header"] {
+    min-height: 92px;
+    padding-block: 14px;
+  }
+  .install-art {
+    width: 260px;
+  }
+  .install-art img {
+    width: 71px;
+    right: 81px;
+    bottom: 6px;
+  }
+  .install-dialog [data-slot="dialog-panel"] {
+    padding-block: 14px;
+  }
+}
+@media (max-width: 620px) {
+  .install-art {
+    opacity: 0.45;
+    right: -92px;
+  }
+  .install-dialog [data-slot="dialog-header"] {
+    padding-right: 135px;
+  }
+}

@@ -1,0 +1,56 @@
+Fennec — Project artwork
+
+All marks belong to their respective owners and identify the corresponding tools and operating environments. Images are bundled unmodified.
+
+Debian Open Use Logo — Copyright (c) 1999 Software in the Public Interest, Inc.
+Creative Commons Attribution-ShareAlike 3.0 Unported — https://creativecommons.org/licenses/by-sa/3.0/
+https://www.debian.org/logos/
+
+Conda — https://github.com/conda
+
+Project sources
+
+WinGet — https://raw.githubusercontent.com/microsoft/winget-cli/master/.github/images/WindowsPackageManager_Assets/ICO/PNG/_256.png
+Scoop — https://scoop.sh/logo/scoop.svg
+Chocolatey — https://img.chocolatey.org/logos/chocolatey-icon.svg
+APT (Debian) — https://packages.debian.org/Pics/openlogo-50.png
+DPKG — https://www.dpkg.org/deb-logo.svg
+DNF — https://rpm-software-management.github.io/dnf/logos/DNF_logo.png
+Pacman (Arch Linux) — https://archlinux.org/static/archlinux_common_style/apple-touch-icon-144x144.png
+RPM — https://rpm.org/images/RPM_Logo.svg
+Homebrew — https://brew.sh/assets/img/homebrew.svg
+mas (name rendered as text) — https://github.com/mas-cli/mas
+Nix — https://nix.dev/manual/nix/stable/favicon.svg
+mise — https://mise.jdx.dev/favicon.svg
+Node.js — https://nodejs.org/static/logos/jsIconGreen.svg
+asdf (homepage title rendered as text) — https://asdf-vm.com/
+npm — https://raw.githubusercontent.com/npm/logos/master/npm%20logo/npm-logo-red.svg
+pnpm — https://pnpm.io/docs-assets/12.x/img/logos/pnpm-standard-no-text.svg
+pnpm (dark) — https://pnpm.io/docs-assets/12.x/img/logos/pnpm-light-no-text.svg
+Yarn — https://raw.githubusercontent.com/yarnpkg/assets/master/yarn-kitten-circle.svg
+Bun — https://bun.sh/logo.svg
+Deno — https://deno.com/logo.svg
+pip (Python, as displayed by PyPA) — https://www.pypa.io/en/latest/_static/py.svg
+pipx — https://pipx.pypa.io/stable/_static/logo.svg
+uv — https://docs.astral.sh/uv/assets/logo-letter.svg
+Poetry — https://python-poetry.org/images/logo-origami.svg
+Conda — https://avatars.githubusercontent.com/u/6392739?s=280&v=4
+Pipenv — https://pipenv.pypa.io/en/latest/_static/pipenv.png
+Cargo — https://doc.rust-lang.org/cargo/images/Cargo-Logo-Small.png
+rustup (Rust) — https://rust-lang.org/logos/rust-logo-blk.svg
+Go Modules — https://go.dev/images/go-logo-blue.svg
+Maven — https://maven.apache.org/images/logos/MavenLogoLeaf.svg
+Gradle — https://gradle.org/assets/icon/apple-touch-icon.png
+NuGet — https://raw.githubusercontent.com/NuGet/Media/main/Images/MainLogo/Vector/nuget.svg
+dotnet tool — https://raw.githubusercontent.com/dotnet/brand/main/logo/dotnet-logo.svg
+Composer — https://getcomposer.org/img/logo-composer-transparent.png
+RubyGems — https://rubygems.org/rubygems_logo.svg
+Bundler — https://bundler.io/images/apple-touch-icon.png
+vcpkg — https://vcpkg.io/assets/mark/mark.svg
+Conan — https://conan.io/favicon.png
+Dart Pub — https://raw.githubusercontent.com/dart-lang/pub-dev/master/static/img/apple-touch-icon.png
+windows — https://learn.microsoft.com/en-us/media/logos/logo_windows.svg
+debian — https://www.debian.org/logos/openlogo-nd-100.png
+ubuntu — https://assets.ubuntu.com/v1/f38b9c7e-COF%20apple-touch-icon.png
+arch — https://archlinux.org/static/archlinux_common_style/apple-touch-icon-144x144.png
+fedora — https://fedoraproject.org/favicon.ico

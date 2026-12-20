@@ -1,0 +1,14 @@
+{
+  "name": "Fennec",
+  "identifier": "dev.fennec.desktop",
+  "version": "0.1.0",
+  "copyright": "© 2026 southsala",
+  "license": "MIT",
+  "resources": ["LICENSE"],
+  "devUrl": "http://localhost:5173",
+  "devCommand": "npm run dev:web",
+  "buildCommand": "npm run build:web",
+  "frontendDist": "dist",
+  "bindings": "src/mygo.ts",
+  "out": "build"
+}
