@@ -1,145 +1,66 @@
-# Fennec 耳廓狐
+# Fennec
 
-一款用于 Windows、WSL 和 macOS 的本地软件包管理工具，可探测和诊断包管理器，安装、查看、更新及卸载软件包。桌面端使用 [MyGo](https://mygo.run/zh/docs/getting-started)、React 和 [COSS UI](https://coss.com/ui/docs/get-started)，桌面和命令行共用 Go 扫描器。
+🌍 **English** | [简体中文](./README_ZH.md)
 
-## macOS（实验性）
+<p align="center">
+  <img src="resources/icon.png" alt="Fennec" width="128">
+</p>
 
-在 Mac 上可用 `npm ci` 和 `npm run dev` 启动桌面端。运行 `npm run build:mac` 可构建同时支持 Apple Silicon 和 Intel 的 `build/darwin-universal/Fennec.app`。Windows 交叉构建的应用未经 Apple 开发者签名或公证，尚未在 Mac 实机验证。只读命令行扫描可运行 `go run ./cmd/fennec`。
+Fennec is a desktop app for managing packages on Windows, WSL, and macOS. It uses the package managers already installed on your machine.
 
-在 **包管理器** 中分别接入已安装的工具。如果只装了 [Homebrew](https://brew.sh/)，可通过它安装 [mas](https://github.com/mas-cli/mas)（`brew install mas`），然后重新扫描。
+- Browse installed packages and available updates across environments.
+- Find duplicate installations and see which version takes precedence on `PATH`.
+- Search, install, update, or remove packages. Review the commands before confirming changes.
 
-- **Homebrew** 在同一入口管理 Formula 和 Cask，搜索和操作时明确区分类型。同名 Cask 的列表 ID 带 `cask:` 前缀。更新检查遵循 `brew outdated` 默认规则，固定版本不提示升级，部分自行更新的应用会被跳过。
-- **mas 7 及以上** 通过数字 App Store ID 搜索、查看、安装、更新和卸载应用。已安装清单依赖 Spotlight。请先登录 Mac App Store，`mas get` 可获取免费应用或安装已购应用，付费购买需在 App Store 完成。
-- 确认安装、更新或卸载 Cask 和 mas 应用后，Fennec 会打开「终端」执行所示命令。请在终端或系统对话框中完成授权。Fennec 不读取密码。操作结束后会重新读取清单，若 Spotlight 索引延迟，请稍后刷新。
-- 扫描使用进程 PATH，并补充 `/opt/homebrew/bin` 与 `/usr/local/bin`。搜索快捷键为 **⌘ F**。WSL、托盘和后台检查设置仅在 Windows 显示。
+![Installed packages and available updates on Windows and WSL](docs/screenshots/packages-en.png)
 
-## Windows 和 WSL 使用
-
-1. 在 Windows x64 上打开 `build/windows-amd64/Fennec.exe`（需要 WebView2 运行时）。首次启动时自动扫描。再次启动先从本地 SQLite 读取上次的环境、包管理器、软件包清单及版本检查结果。完整缓存未满 5 分钟时只等待剩余时间，过期或不完整时进入前台即刷新。之后每累计在前台运行 5 分钟扫描一次。切到后台暂停计时，返回时继续计时。扫描范围包括主机及当前用户注册的 WSL 发行版。刷新期间可以继续查看上一轮结果，扫描完成后统一更新列表。停止的发行版可能会被启动。
-2. 启动扫描完成后，当前环境没有已接入的工具时会自动打开 **包管理器**。打开工具右侧的开关即可接入，再点击左侧 **全部软件包** 查看软件包。首次接入时，**全部接入** 只选择当前环境筛选和搜索结果中可见的工具，可同时接入多个环境中的工具。每个环境单独记住选择，自动刷新或重启后仍然生效。
-   - 点击右上角的 **管理** 图标 可接入新工具、查看检测结果、诊断问题、排序或更新工具。已接入的工具置顶，关闭行尾开关后工具回到「未设置」区域，不会卸载软件。展开「显示其余」并打开对应工具的开关即可接入。
-   - 当前环境接入至少一个包管理器后，点击 **批量管理** 可以批量隐藏或取消隐藏。全选和反选只操作当前搜索结果，「选择未接入项」会改为只勾选搜索结果中未接入的工具。
-   - **显示其余** 只统计未隐藏的「未设置」项。若其余工具都已隐藏，可直接点击 **查看已隐藏项**。点击 **收起** 会一起折叠「未设置」和「已隐藏」两组。展开底部的 **已隐藏** 分组后，点击单项的 **显示** 即可恢复，原来的接入状态和排序都会保留。搜索和切换环境时，分组数量只统计匹配项。
-   - 已隐藏的接入工具仍会参与诊断和后台更新检查。列表中的「全部更新」不包含隐藏项。
-3. 使用 **Ctrl + F** 搜索名称、类别、版本、环境或路径，搜索范围包含「未设置」中的工具。点击名称或 **详情** 可查看和复制命令路径。命令指向其他文件时还会显示实际路径。多处安装按使用优先级分组，分别显示版本。
-   - 悬停在工具行时，拖动图标左侧的六点手柄即可在组内调整顺序。也可以用 Tab 聚焦手柄，按上下方向键移动。
-   - 拖动后自动保存自定义顺序，搜索或选择环境时只调整可见项。已接入的工具始终置顶。
-4. 已接入的工具出现异常时，列表会在名称下方说明原因。点击 **详情** 可查看处理建议，版本检测失败时还可复制检测命令。点击 **重新检测** 会重新扫描环境，不会修改 PATH 或安装软件。
-   - 顶部 **查看问题** 汇总当前环境和搜索结果中的异常，包含已隐藏的工具。只有一项时直接打开详情，多项时可从菜单中选择。
-5. 列表统一使用紧凑布局。右上角的 **设置** 可调整主题和界面语言。语言默认跟随系统，中文环境使用简体中文，其他环境使用英语。也可手动选择 **简体中文** 或 **English**，切换后立即生效并在本机保存。Windows 上还可以在 **扫描** 中切换 **支持 WSL**。关闭后仅扫描主机，保留各发行版的接入和隐藏设置。点击设置页底部的 **查看支持的包管理工具**，可按类别查看或搜索支持的工具，区分已接入、已检测和未检测到的工具。点击 **关于 Fennec** 查看版本、作者和许可证。桌面设置保存在本机，不影响命令行。
-6. 右上角可收起或展开侧边栏、切换环境和刷新。按 Ctrl+F 搜索，按 Esc 退出搜索。拖动顶部空白处移动窗口，双击可最大化或还原。
-
-## Windows 系统托盘
-
-首次使用默认开启 **设置 → 启动 → 关闭窗口时最小化到系统托盘**。已保存的托盘、后台检查和通知偏好会保留。开启后，关闭窗口会保留正在执行的安装和更新。单击小狐狸图标或再次启动 Fennec 可恢复窗口。右键菜单可以检查更新、查看全部环境的可更新软件包、打开设置或退出。任务执行期间只能打开主窗口。有可更新软件包时，图标右下角会显示橙色圆点。
-
-- **开机自动启动** 使用当前用户的 Windows 登录启动项。开启托盘后可选 **启动时隐藏主窗口**，手动启动也适用。这两项默认关闭。
-- **设置 → 扫描 → 后台检查软件包更新** 默认开启。连续在后台运行时，默认每 6 小时检查一次。可改为每 1、12 或 24 小时，也可单独关闭后台检查。仅查询已接入的 Windows 来源，不启动 WSL，不自动安装更新。系统通知默认开启，同一次运行中不会反复通知相同更新。后台检查后回到前台会重新扫描。托盘菜单中的手动检查会打开主窗口并按当前 WSL 设置扫描。
-- 关闭托盘会关闭隐藏启动并暂停后台检查，重新开启托盘时沿用原有的检查设置。登录自启可独立设置。除登录启动项外，运行设置保存在当前用户的 `%APPDATA%/Fennec/behavior.json`。
-
-## 本地缓存
-
-桌面端将清单及其安装路径等信息保存在当前用户的 `%LOCALAPPDATA%\Fennec\inventory.sqlite3`，按运行环境和包管理器分别记录。启动时清理 30 天前的记录。关闭程序后删除该文件可重建缓存，接入选择和界面设置单独保存。数据库不可用时仍能直接扫描。手动刷新会重新读取清单，定时扫描只检查状态，不会自动安装或升级软件。
-
-每次打开软件包详情时，Fennec 都会重新查询可用的补充信息。若同一环境、来源和版本已有记录，会先显示上次保存的详情，再用新结果替换。查询失败时保留上次的内容。详情与清单保存在同一个数据库中。
-
-## 软件包
-
-**全部软件包** 仅列出已接入且支持读取已安装软件包的工具。名称和各来源旁的橙色上箭头只提示当前范围内的可更新数量。表格上方先显示可更新总数，再列出前 3 个不同的可更新项名称。点击工具名即可查看它的软件包，点击「全部软件包」可取消筛选。软件包和管理页面共用右上角的运行环境图标按钮，悬停可查看当前环境，点击可查看各环境的接入数量和软件包数量并切换环境，只有一个环境时自动隐藏。
-
-选择「全部环境」时，同名工具合并为一项，只统计已接入环境中的软件包。例如，仅在 Debian 接入 npm 时，选择「全部环境」也只会看到 Debian 的 npm 包，切到 Windows 后菜单中就没有 npm。搜索只影响右侧列表。隐藏包管理器只改变它在「包管理器」页的位置。关闭接入开关可停止从该来源读取软件包。
-
-点击 **安装软件**，选择一个包管理器和环境，输入名称或包 ID 搜索。左侧选中的工具会自动带入，同一工具有多个可选环境时需选择具体环境。「全部软件包」中只有一个可用来源时自动选中。搜索只查询所选来源，最多显示 40 项。点击结果旁的 **安装** 核对来源、包 ID 和命令，点击 **确认安装** 后才执行。使用 mise 时，点击 **选择版本** 进入确认页，默认使用最新版本。展开版本列表可搜索具体版本，已安装的版本会标明并禁用。切换版本后请核对更新后的命令。操作可能联网、运行安装脚本或修改其他依赖。
-
-安装入口仅对已接入、状态正常且支持搜索的来源显示。目前支持 WinGet、Scoop、Chocolatey、APT、DNF、Pacman、Homebrew、mas（macOS）、Nix（nix 命令）、npm、pnpm 12 及以上、Cargo、dotnet tool、Composer、RubyGems、Conda 和 mise。搜索调用所选工具，可能向仓库发送关键词。仓库中的库不一定提供可安装的命令行工具。其他来源仍可按原有能力查看、更新或卸载软件包。下表说明软件包管理范围。
-
-| 来源 | 管理范围与注意事项 |
+| Package managers | Install software |
 | --- | --- |
-| WinGet、Scoop、Chocolatey | Windows 应用。WinGet 按 winget 源的精确 ID 匹配 |
-| APT | 每个发行版通过 dpkg-query 读取 Debian 系统包，使用 apt-get 安装、更新和卸载。仅在未检测到 APT 时显示 DPKG。卸载前会模拟并核对移除清单 |
-| DNF、RPM | 通过 DNF 安装和更新，使用 RPM 预检依赖后按名称和架构卸载。需要相应工具可用 |
-| Pacman | 使用本地索引，操作前请确保系统已完整同步，避免部分升级 |
-| mas | Mac App Store 应用。使用 mas 7 及以上的 JSON 输出 |
-| Homebrew、Nix | Homebrew 配方和应用、Nix 用户配置。Nix 采用 nixpkgs 属性名安装 |
-| mise、asdf、rustup | 工具版本和工具链。mise 和 asdf 安装时可指定版本，asdf 需要已配置插件。可将其他已安装版本设为默认，项目级配置仍然优先。活动版本禁止直接卸载 |
-| npm、pnpm、Yarn 1.x、Bun | 全局包 |
-| pip、pipx、uv、Conda | 当前解释器、独立工具或当前 Conda 环境。Conda 卸载前核对模拟结果，来自 PyPI 的包请通过对应解释器的 pip 管理 |
-| Cargo、dotnet tool、Dart Pub | 命令行工具、.NET 全局工具、Dart 全局激活的包 |
-| Go Modules | 命令行工具按完整导入路径安装或更新。卸载时只将安装目录中的同名程序移至上级目录备份 |
-| Composer、RubyGems | 全局直接依赖和本地 Gem，RubyGems 安装新版会保留原版本 |
-| vcpkg、Conan | vcpkg 使用端口和目标平台，如 `zlib:x64-windows`。Conan 管理本地缓存，更新会重新获取指定引用，切换版本可安装新引用，如 `zlib/1.3.1` |
+| ![Package managers and installation channels in dark mode](docs/screenshots/managers-en.png) | ![Homebrew search results for Docker on macOS](docs/screenshots/install-en.png) |
 
-- 同一发行版同时检测到 APT 和 DPKG 时，只显示并读取 APT。旧版已接入的 DPKG 会沿用该发行版的 APT。**全部软件包** 优先使用同一环境的 DNF 避免重复显示，仍可单独选择 RPM。
-- 更新提示和 **全部更新** 只包含可确认目标版本且可执行更新的匹配项。需要在执行时解析版本的工具提供单项更新。批量任务逐项执行，进度面板显示当前任务和各项结果，不会自动回滚已完成的任务。更新结束后可重试单个或全部失败项，核对命令并再次确认后执行，成功项不会重复运行。
-- 来源有冲突时仅列出 PATH 首选安装的软件包。系统保护包、重复实例、活动工具链或无法确定目标的条目可能限制操作。Fennec 不会自动提权或跳过系统依赖检查。
+## Platforms
 
-## 更新包管理器
+| Environment | Examples | Notes |
+| --- | --- | --- |
+| Windows x64 | WinGet, Scoop, Chocolatey | Requires WebView2. The system tray supports background update checks for Windows packages. |
+| WSL | APT, DNF, Pacman | Manage distributions from the Windows app. Scanning can start stopped distributions. |
+| macOS (Apple Silicon and Intel) | Homebrew, mas 7+ | Fennec opens Terminal for changes to Homebrew casks and Mac App Store apps. |
 
-- 桌面端在窗口处于前台时为已接入的工具检查更新。检查可能访问 GitHub、npm、PyPI、Rust 发布站点或本机 mise 配置的源。版本检查结果缓存 5 分钟，失败后下次扫描最快 1 分钟重试。
-- 有新版时，点击版本旁的下载按钮可更新单项。「全部更新」只包含当前环境和搜索结果中有可用更新的已接入项。确认面板列出版本、路径和命令，点击「确认更新」后才会执行。未启用系统托盘时，执行期间请勿关闭窗口。
-- 按安装来源调用 [Scoop](https://github.com/ScoopInstaller/Scoop/wiki/Quick-Start)、[mise](https://mise.jdx.dev/cli/upgrade.html) 或工具自身的更新命令。支持部分用户级 npm、pip、pnpm、mise、uv、Bun、Deno、rustup 安装，以及可识别的 Scoop 和 mise 托管工具。通过 mise 更新 Go Modules 会更新相应 Go 工具链。没有通用的提权或强制覆盖流程。
-- 系统托管、存在冲突、版本异常或不支持的安装方式会在详情中说明。批量更新逐项执行，单项失败不会中断其余更新，也不会回滚已完成的项。更新后重新检查 PATH 首选版本。可在结果页重新核对并重试失败项。
+## Package manager support
 
-## 如何理解结果
+| Category | Package managers |
+| --- | --- |
+| Windows | WinGet, Scoop, Chocolatey |
+| Linux | APT, DNF, Pacman, RPM |
+| macOS | mas |
+| General | Homebrew, Nix, mise, asdf |
+| JavaScript | npm, pnpm, Yarn, Bun, Deno |
+| Python | pip, pipx, uv, Poetry, Conda, Pipenv |
+| Rust | Cargo, rustup |
+| Go | Go Modules |
+| Java | Maven, Gradle |
+| .NET | NuGet, dotnet tool |
+| PHP | Composer |
+| Ruby | RubyGems, Bundler |
+| C/C++ | vcpkg, Conan |
+| Dart | Dart Pub |
 
-包管理器列表在运行环境左侧显示**安装渠道**。有多个安装位置时，列表显示 PATH 优先项的渠道，展开详情可分别查看。例如，mise 管理的 Node.js 中的 npm 显示为「mise → Node.js」。渠道根据实际路径和系统包归属推断，无法识别时列表留空，详情省略该行。Debian 中的 APT 表示文件归属于系统登记的 deb 包，最初的安装命令可能不同。
+## Quick start
 
-- **一项** 代表一个环境中的一种工具。主机和 Debian 上的同名工具分别计数，不互相冲突。
-- **接入** 以环境和工具名为单位，包含该工具的所有安装位置。选择保存在本机 WebView 的本地存储中。扫描仍会读取所有发现工具的版本，开关不会修改工具配置或 PATH。
-- **正常** 表示找到了 PATH 中的命令并成功读取版本。dotnet tool 另外检查全局工具列表，版本指 SDK 版本。
-- **冲突** 表示同一环境存在多个不同的安装位置。详情会进一步区分多版本、PATH 遮蔽。版本管理器允许多版本共存，请按项目需要判断。
-- **异常** 表示命令不可用、版本无法确认、超时或仅在 PATH 以外找到。异常和冲突并存时优先显示异常，详情保留全部原因。
-- 发现过程扫描进程继承的 Windows PATH、WSL 默认用户的 `/bin/sh -l` 登录环境及常见安装目录。尽量合并符号链接、Windows 硬链接、目录联接与 mise、Scoop 转发程序。IDE 或开发终端可能为子进程额外添加路径。
-- 探测按[工具清单](internal/scan/catalog.go)进行。未激活的项目虚拟环境、自定义目录、远程共享、交互式 shell 函数或别名可能不会被发现。未检出不能证明未安装。
-- 扫描和接入开关不会触发升级。确认更新将调用对应工具，可能修改安装目录、缓存、索引或锁文件。请在可信环境下以普通用户运行。第三方程序和登录脚本仍可能自行生成缓存或访问网络。
+1. Open **Package managers** after the first scan. Turn on the tools you want to use in each environment.
+2. Open **All packages** to browse installed packages. Filter by manager or environment to check for updates.
+3. Choose **Install software**, select a source, and search by name or package ID. Review the environment and command before confirming.
 
-## 命令行
+On Windows, turn off **Settings → Scanning → WSL support** to limit future scans to the host. Background checks never start WSL or install updates.
 
-```powershell
-.\build\cli\fennec.exe
-.\build\cli\fennec.exe -host-only
-```
+On macOS, sign in to the Mac App Store to manage its apps. If you need mas, run `brew install mas` with Homebrew and rescan. To update most package managers, use the same method you used to install them.
 
-命令行独立执行完整扫描，输出不受桌面端接入开关影响。标准输出为包含各环境结果的 JSON 数组。未安装 WSL 时仍可扫描主机。单个发行版的错误保存在该环境的 `error` 字段，枚举警告会写入标准错误。
+## Command line
 
-## 本地开发
+Run `go run ./cmd/fennec` for a read-only scan that prints JSON independently of desktop settings. On Windows, use `go run ./cmd/fennec -host-only` to skip WSL.
 
-使用 Windows x64、Go 1.27.3 和 Node.js（已验证 26.12.1）。前端通过 MyGo 生成的 TypeScript 客户端调用 Go，独立的 Vite 页面没有本机扫描能力。
-
-```powershell
-npm ci
-npm run generate
-npm run dev
-```
-
-修改 Go 绑定后重新生成 `src/mygo.ts`。修改 `src/fox.svg` 后可运行 `npm run icon` 生成应用图标。
-
-```powershell
-npm test
-$env:FENNEC_TEST_WSL = '1'
-go test -count=1 -v ./internal/scan
-npm run build:portable
-npm run build:cli
-npm run build
-```
-
-默认测试执行 Go 单元测试、go vet、TypeScript 检查、接入与自动扫描测试和图标校验。可选的 WSL 集成测试会扫描已注册的发行版，需要至少一个安装了受支持工具的发行版。便携构建跳过安装程序，完整构建使用 MyGo 的 NSIS 打包流程。
-
-- `main.go` 提供窗口、环境列表、按环境扫描、更新和剪贴板服务。设置 `FENNEC_CHECK_UPDATES=1` 可运行只读的联网检查测试 `go test -count=1 -run TestRealUpdateChecks -v ./internal/scan`，该测试覆盖全部发现项，不会安装更新。
-- `internal/scan` 包含探测清单、Windows 和 macOS 路径发现、WSL 调用、版本解析和诊断。设置 `FENNEC_TEST_PACKAGES=1` 后运行 `go test -count=1 -run TestReadLocalPackages -v ./internal/scan` 可只读检查主机软件包列表。默认的执行测试仅调用临时目录中的模拟工具。
-- `src/components/ui` 是从 COSS 注册表引入的组件源码，主题和布局位于 `src/style.css` 与 `src/app.css`。
-- 第三方声明见 [THIRD-PARTY-NOTICES.txt](resources/THIRD-PARTY-NOTICES.txt)。
-
-## 工具标志
-
-列表、详情和支持的工具列表共用[图标映射](src/logos.json)。原始 SVG、PNG 和 ICO 位于 `public/logos`，随应用离线打包。来源见[官方资源清单](resources/LOGO-SOURCES.txt)。Go Modules、dotnet tool 和 Dart Pub 是工具链内的功能，分别采用 Go、.NET 和 pub.dev 提供的标志。
-
-当前 37 项中有 35 项使用图片，mas 使用文字标志。asdf 官网用小写紫色文字作标题，应用按官网样式显示文字。APT 和 Pacman 采用发行版项目页的标志，pip 和 rustup 分别使用 PyPA 官网的 Python 标志和 rustup 官网的 Rust 标志。详见[官网与仓库核查记录](docs/logo-review.md)。
-
-`npm test` 离线检查工具清单、图标文件和 SHA-256。运行 `node scripts/check-logos.mjs --upstream` 可联网比较上游文件，检查时不会覆盖本地资源。
-
-## 许可证
+## License
 
 [MIT](LICENSE) © 2026 southsala
 
-第三方组件和工具标志适用各自的许可条款，详见[第三方声明](resources/THIRD-PARTY-NOTICES.txt)、[SQLite 相关声明](resources/SQLITE-NOTICES.txt)和[标志来源](resources/LOGO-SOURCES.txt)。
+[Third-party notices](resources/THIRD-PARTY-NOTICES.txt) · [SQLite notices](resources/SQLITE-NOTICES.txt) · [Logo sources](resources/LOGO-SOURCES.txt)

@@ -1,0 +1,36 @@
+name: Bug report / 问题反馈
+description: Report a reproducible problem in Fennec / 反馈可以复现的问题
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. Remove private paths, account names and credentials from logs and screenshots.
+        请先搜索已有问题。请隐去日志和截图中的私人路径、账号和凭据。
+  - type: input
+    id: version
+    attributes:
+      label: Fennec version or commit / 版本或提交号
+      description: See Settings → About Fennec / 可在设置 → 关于 Fennec 中查看
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: System and environment / 系统与运行环境
+      placeholder: Windows 11 x64, WSL 2 Debian 13, APT 3.0
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      description: Include the package manager and package ID if relevant. / 如涉及软件包，请提供包管理器和软件包 ID。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior / 预期和实际表现
+      description: Include any error message or screenshot. / 可附上报错信息或截图。
+    validations:
+      required: true

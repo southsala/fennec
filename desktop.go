@@ -89,6 +89,7 @@ func writeBehavior(file string, b Behavior) error {
 
 // Native state is confined to the MyGo main thread.
 type Desktop struct {
+	scanner                 *Scanner
 	window                  *mygo.Window
 	tray                    *mygo.Tray
 	behavior                Behavior
@@ -269,3 +270,16 @@ func (d *Desktop) NotifyUpdates(ctx context.Context, count int) error {
 	}
 	return mygo.NewNotification(mygo.NotificationOptions{ID: "package-updates", Title: "Fennec", Body: body}).ShowContext(ctx)
 }
+
+func (d *Desktop) WindowStyle(ctx context.Context, dark, pinned bool) {
+	if w := mygo.CallerWindow(ctx); w != nil {
+		theme := mygo.ThemeLight
+		if dark {
+			theme = mygo.ThemeDark
+		}
+		w.SetWindowButtonsTheme(theme)
+		w.SetAlwaysOnTop(pinned)
+	}
+}
+
+func (d *Desktop) Copy(text string) { mygo.Clipboard.WriteText(text) }

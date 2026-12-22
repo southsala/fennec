@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 
 const { managers, systems, runtimes, sources } = JSON.parse(
-  readFileSync("src/logos.json", "utf8"),
+  readFileSync("src/assets/logos.json", "utf8"),
 );
 const catalog = readFileSync("internal/scan/catalog.go", "utf8");
 const tools = Array.from(catalog.matchAll(/^\s*\{"([^"]+)",/gm), (m) => m[1]);

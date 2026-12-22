@@ -63,7 +63,8 @@ func TestTrayIcons(t *testing.T) {
 func TestBackgroundCheckDoesNotReplaceWSL(t *testing.T) {
 	wsl := scan.Environment{ID: "wsl:test", Name: "test", WSL: true}
 	s := Scanner{includeWSL: true, envs: []scan.Environment{wsl}, results: map[string]scan.Result{wsl.ID: {Env: wsl}}}
-	if got := s.BackgroundPackages(t.Context(), nil); len(got) != 0 {
+	packages := Packages{scanner: &s}
+	if got := packages.BackgroundUpdates(t.Context(), nil); len(got) != 0 {
 		t.Fatalf("no connections: %+v", got)
 	}
 	if _, err := s.snapshot(wsl.ID); err != nil || !s.includeWSL {

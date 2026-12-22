@@ -26,7 +26,8 @@ func TestPackageLocation(t *testing.T) {
 		}
 	}
 	s := Scanner{envs: []scan.Environment{host}, results: map[string]scan.Result{wsl.ID: {Env: wsl}}}
-	if err := s.OpenPackageFolder(wsl.ID, "/opt"); err == nil || err.Error() != "当前环境已不可用" {
+	desktop := Desktop{scanner: &s}
+	if err := desktop.OpenPackageFolder(wsl.ID, "/opt"); err == nil || err.Error() != "当前环境已不可用" {
 		t.Errorf("unexpected result for disabled environment: %v", err)
 	}
 }

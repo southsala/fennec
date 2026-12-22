@@ -1,6 +1,6 @@
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
-const fox = readFileSync("src/fox.svg", "utf8");
+const fox = readFileSync("src/assets/fox.svg", "utf8");
 const icon = new Resvg(fox, {
   fitTo: { mode: "width", value: 1024 },
 });

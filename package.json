@@ -12,7 +12,7 @@
     "build:cli": "go build -trimpath -o build/cli/fennec.exe ./cmd/fennec",
     "postbuild:cli": "node -e \"for (const file of ['LICENSE', 'resources/THIRD-PARTY-NOTICES.txt']) require('node:fs').copyFileSync(file, 'build/cli/' + require('node:path').basename(file))\"",
     "icon": "node scripts/icon.mjs",
-    "test": "go test ./... && go vet ./... && npm run typecheck && node --test scripts/license.test.mjs scripts/management.test.mjs scripts/auto-scan.test.mjs scripts/background.test.mjs scripts/updates.test.mjs scripts/preferences.test.mjs scripts/package-info.test.mjs && node scripts/check-logos.mjs",
+    "test": "go test ./... && go vet ./... && npm run typecheck && node --test \"tests/*.test.mjs\" && node scripts/check-logos.mjs",
     "generate": "mygo generate",
     "dev:web": "vite",
     "build:web": "tsc --noEmit && vite build",

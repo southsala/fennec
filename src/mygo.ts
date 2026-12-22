@@ -167,39 +167,43 @@ export interface UpdateInfo {
 // ---- Services ----
 
 export const Scanner = {
-  applyPackage: bind<[PackageRequest], string>("Scanner.ApplyPackage", (req: PackageRequest) => [req]),
   applyUpdate: bind<[UpdateInfo], string>("Scanner.ApplyUpdate", (info: UpdateInfo) => [info]),
-  /**
-   * Use an isolated host result. List would invalidate foreground WSL snapshots.
-   * Send only update identities to the hidden window.
-   */
-  backgroundPackages: bind<[string[]], SourceUpdates[]>("Scanner.BackgroundPackages", (names: string[]) => [names]),
+  /** Cached paths are for display only. Keep them out of the live environment snapshot. */
   cachedInventory: bind<[boolean, string[]], CachedInventory>("Scanner.CachedInventory", (includeWSL: boolean, selected: string[]) => [includeWSL, selected]),
-  /** The display key also distinguishes manager installations and local package paths. */
-  cachedPackageInfo: bind<[string, string], PackageInfo>("Scanner.CachedPackageInfo", (envID: string, key: string) => [envID, key]),
   catalog: bind<[], Tool[]>("Scanner.Catalog", () => []),
   checkUpdate: bind<[string, string], UpdateInfo>("Scanner.CheckUpdate", (id: string, name: string) => [id, name]),
-  copy: bind<[string], void>("Scanner.Copy", (text: string) => [text]),
   inspect: bind<[string], Result>("Scanner.Inspect", (id: string) => [id]),
   list: bind<[boolean], Inventory>("Scanner.List", (includeWSL: boolean) => [includeWSL]),
-  openPackageFolder: bind<[string, string], void>("Scanner.OpenPackageFolder", (id: string, location: string) => [id, location]),
-  packageInfo: bind<[string, string, string, string, string], PackageInfo>("Scanner.PackageInfo", (envID: string, manager: string, id: string, version: string, key: string) => [envID, manager, id, version, key]),
-  packageVersions: bind<[PackageRequest], string[]>("Scanner.PackageVersions", (req: PackageRequest) => [req]),
-  packages: bind<[string, string], PackageList>("Scanner.Packages", (id: string, name: string) => [id, name]),
-  previewPackage: bind<[PackageRequest], PackagePlan>("Scanner.PreviewPackage", (req: PackageRequest) => [req]),
-  searchPackages: bind<[PackageRequest, string], PackageMatch[]>("Scanner.SearchPackages", (req: PackageRequest, query: string) => [req, query]),
-  windowStyle: bind<[boolean, boolean], void>("Scanner.WindowStyle", (dark: boolean, pinned: boolean) => [dark, pinned]),
+} as const;
+
+export const Packages = {
+  apply: bind<[PackageRequest], string>("Packages.Apply", (req: PackageRequest) => [req]),
+  /**
+   * Use an isolated host result. Scanner.List would invalidate foreground WSL snapshots.
+   * Send only update identities to the hidden window.
+   */
+  backgroundUpdates: bind<[string[]], SourceUpdates[]>("Packages.BackgroundUpdates", (names: string[]) => [names]),
+  /** The display key also distinguishes manager installations and local package paths. */
+  cachedInfo: bind<[string, string], PackageInfo>("Packages.CachedInfo", (envID: string, key: string) => [envID, key]),
+  info: bind<[string, string, string, string, string], PackageInfo>("Packages.Info", (envID: string, manager: string, id: string, version: string, key: string) => [envID, manager, id, version, key]),
+  list: bind<[string, string], PackageList>("Packages.List", (id: string, name: string) => [id, name]),
+  preview: bind<[PackageRequest], PackagePlan>("Packages.Preview", (req: PackageRequest) => [req]),
+  search: bind<[PackageRequest, string], PackageMatch[]>("Packages.Search", (req: PackageRequest, query: string) => [req, query]),
+  versions: bind<[PackageRequest], string[]>("Packages.Versions", (req: PackageRequest) => [req]),
 } as const;
 
 /** Native state is confined to the MyGo main thread. */
 export const Desktop = {
   behavior: bind<[], Behavior>("Desktop.Behavior", () => []),
+  copy: bind<[string], void>("Desktop.Copy", (text: string) => [text]),
   notifyUpdates: bind<[number], void>("Desktop.NotifyUpdates", (count: number) => [count]),
   openAtLogin: bind<[], boolean>("Desktop.OpenAtLogin", () => []),
+  openPackageFolder: bind<[string, string], void>("Desktop.OpenPackageFolder", (id: string, location: string) => [id, location]),
   saveBehavior: bind<[Behavior], Behavior>("Desktop.SaveBehavior", (b: Behavior) => [b]),
   setOpenAtLogin: bind<[boolean], void>("Desktop.SetOpenAtLogin", (enabled: boolean) => [enabled]),
   trayStatus: bind<[boolean, boolean, number], void>("Desktop.TrayStatus", (english: boolean, busy: boolean, count: number) => [english, busy, count]),
   visible: bind<[], boolean>("Desktop.Visible", () => []),
+  windowStyle: bind<[boolean, boolean], void>("Desktop.WindowStyle", (dark: boolean, pinned: boolean) => [dark, pinned]),
 } as const;
 
 // ---- Events ----

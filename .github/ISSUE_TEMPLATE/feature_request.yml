@@ -1,0 +1,21 @@
+name: Feature request / 功能建议
+description: Suggest an improvement or a new package source / 提出改进建议或申请支持新的软件源
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What do you want to do? / 你想完成什么操作？
+      description: Tell us which environment you use and what gets in the way. / 请说明使用环境和遇到的困难。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested behavior / 期望的功能
+      description: For a new package manager, include a link to its documentation. / 如果希望支持新的包管理器，请附上官方文档链接。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Current workaround / 目前的替代方案
