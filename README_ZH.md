@@ -59,6 +59,12 @@ Fennec 是一款桌面应用，让你通过本机已有的包管理器，集中�
 
 运行 `go run ./cmd/fennec` 可执行只读扫描，结果以 JSON 输出，不受桌面端设置影响。Windows 上可用 `go run ./cmd/fennec -host-only` 跳过 WSL。
 
+## 构建与发布
+
+提交拉取请求或推送到 `main` 时，[GitHub Actions](https://github.com/southsala/fennec/actions/workflows/ci.yml) 会在 Windows 和 macOS 上运行测试，并构建命令行工具和桌面应用。推送到 `main` 或手动运行后，可在运行页面下载 Windows x64 便携版和 macOS 通用版的 ZIP 包，保留 7 天。
+
+要[发布新版本](https://github.com/southsala/fennec/releases)，请推送与 `mygo.json`、`package.json` 和 `package-lock.json` 中版本号一致的标签，例如 `v0.1.0`。两个平台的构建都通过后，GitHub 会自动发布两个 ZIP 包和校验文件 `SHA256SUMS.txt`。
+
 ## 许可证
 
 [MIT](LICENSE) © 2026 southsala

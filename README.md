@@ -59,6 +59,12 @@ On macOS, sign in to the Mac App Store to manage its apps. If you need mas, run 
 
 Run `go run ./cmd/fennec` for a read-only scan that prints JSON independently of desktop settings. On Windows, use `go run ./cmd/fennec -host-only` to skip WSL.
 
+## Builds and releases
+
+[GitHub Actions](https://github.com/southsala/fennec/actions/workflows/ci.yml) runs tests and builds the CLI and desktop app on Windows and macOS for pull requests and pushes to `main`. Pushes to `main` and manual runs also provide Windows x64 and universal macOS ZIP files for seven days.
+
+To publish a [release](https://github.com/southsala/fennec/releases), push a tag such as `v0.1.0` matching the version in `mygo.json`, `package.json` and `package-lock.json`. Once both builds pass, GitHub publishes the two ZIP files and `SHA256SUMS.txt`.
+
 ## License
 
 [MIT](LICENSE) © 2026 southsala

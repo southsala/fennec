@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  check:
+    name: Test and build (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.12.1'
+          cache: npm
+      - name: Check release version
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: |
+          node --input-type=commonjs -e '
+            for (const file of ["./package.json", "./package-lock.json", "./mygo.json"]) {
+              if ("v" + require(file).version !== process.env.GITHUB_REF_NAME) {
+                throw new Error(file + " version does not match the tag");
+              }
+            }'
+      - run: npm ci
+      - run: npm run generate
+      - name: Check committed MyGo bindings
+        run: git diff --exit-code -- src/mygo.ts
+      - run: npm test
+      - name: Build CLI
+        run: go build ./cmd/fennec
+      - name: Build Windows portable app
+        if: runner.os == 'Windows'
+        run: |
+          npm run build:portable
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Compress-Archive -Path build/windows-amd64/* -DestinationPath Fennec-windows-x64.zip
+      - name: Build universal macOS app
+        if: runner.os == 'macOS'
+        run: |
+          npm run build:mac
+          ditto -c -k --keepParent build/darwin-universal/Fennec.app Fennec-macos-universal.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: github.event_name != 'pull_request'
+        with:
+          name: desktop-${{ runner.os }}
+          path: Fennec-*.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  release:
+    name: Publish GitHub Release
+    needs: check
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: desktop-*
+          merge-multiple: true
+      - name: Publish both packages with checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum Fennec-windows-x64.zip Fennec-macos-universal.zip > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --generate-notes --title "Fennec $GITHUB_REF_NAME" \
+            Fennec-windows-x64.zip Fennec-macos-universal.zip SHA256SUMS.txt
