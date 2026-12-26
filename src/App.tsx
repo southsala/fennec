@@ -23,6 +23,7 @@ import {
   type Page,
 } from "@/components/shared/sidebar";
 import { SettingsPage } from "@/features/settings/settings";
+import { AboutFennec } from "@/features/settings/about-fennec";
 import { useDesktop } from "@/hooks/use-desktop";
 import {
   preferencesKey,
@@ -47,7 +48,7 @@ import {
   type Row,
 } from "@/features/managers/management";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogPopup } from "@/components/ui/dialog";
+import { Dialog, DialogCreateHandle, DialogPopup } from "@/components/ui/dialog";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   Empty,
@@ -66,6 +67,7 @@ import logo from "@/assets/fox.svg";
 import landscape from "@/assets/desert.svg";
 
 export function App() {
+  const [about] = useState(() => DialogCreateHandle());
   const [note, setNote] = useState("");
   const [prefs, setPrefs] = useState(() => readPreferences(localStorage));
   const i18n = useLanguage(prefs.language);
@@ -444,6 +446,11 @@ export function App() {
               )}
             </div>
           </header>
+          <AboutFennec
+            handle={about}
+            automatic={prefs.checkAppUpdates}
+            onAutomaticChange={(checkAppUpdates) => change({ checkAppUpdates })}
+          />
           {note && !panel && (
             <div role="status" className="notice">
               {note}
@@ -464,6 +471,7 @@ export function App() {
           )}
           {showSettings ? (
             <SettingsPage
+              about={about}
               desktop={desktop}
               prefs={prefs}
               change={change}

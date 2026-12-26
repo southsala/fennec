@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"runtime"
 
+	"fennec/internal/scan"
 	"github.com/egoist/mygo"
 )
 
@@ -206,6 +207,10 @@ func (d *Desktop) renderTray() {
 }
 
 func (d *Desktop) Visible() bool { return d.window.IsVisible() }
+
+func (d *Desktop) CheckAppUpdate(ctx context.Context, current string) (scan.AppRelease, error) {
+	return scan.CheckAppUpdate(ctx, current)
+}
 
 func (d *Desktop) Behavior() (b Behavior) {
 	mygo.RunOnMain(func() { b = d.behavior })

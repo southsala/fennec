@@ -4,6 +4,12 @@ import { bind, event } from "mygo-runtime";
 
 // ---- Types ----
 
+export interface AppRelease {
+  version: string;
+  notes: string;
+  available: boolean;
+}
+
 export interface Behavior {
   tray: boolean;
   startHidden: boolean;
@@ -195,6 +201,7 @@ export const Packages = {
 /** Native state is confined to the MyGo main thread. */
 export const Desktop = {
   behavior: bind<[], Behavior>("Desktop.Behavior", () => []),
+  checkAppUpdate: bind<[string], AppRelease>("Desktop.CheckAppUpdate", (current: string) => [current]),
   copy: bind<[string], void>("Desktop.Copy", (text: string) => [text]),
   notifyUpdates: bind<[number], void>("Desktop.NotifyUpdates", (count: number) => [count]),
   openAtLogin: bind<[], boolean>("Desktop.OpenAtLogin", () => []),

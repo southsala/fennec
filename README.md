@@ -56,6 +56,12 @@ On Windows, turn off **Settings → Scanning → WSL support** to limit future s
 
 On macOS, sign in to the Mac App Store to manage its apps. If you need mas, run `brew install mas` with Homebrew and rescan. To update most package managers, use the same method you used to install them.
 
+## Fennec update reminders
+
+Open **Settings → About Fennec → Check for updates** to check the app itself. By default Fennec checks for a stable [GitHub Release](https://github.com/southsala/fennec/releases) once every 24 hours while the window is active. You can disable automatic checks there. Package manager and package updates have separate controls.
+
+Select **View update** to read the release notes and open the download page in your browser. **Remind me later** defers the next automatic check for 24 hours. **Skip this version** suppresses that version only. Manual checks ignore both choices. Checks need no GitHub sign-in or token. If GitHub limits API requests, Fennec checks the latest release link and leaves the full notes on GitHub. It never downloads or installs an app update automatically.
+
 ## Command line
 
 Run `go run ./cmd/fennec` for a read-only scan that prints JSON independently of desktop settings. On Windows, use `go run ./cmd/fennec -host-only` to skip WSL.

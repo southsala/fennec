@@ -11,6 +11,7 @@ export type Preferences = {
   language: Language;
   theme: "system" | "light" | "dark";
   includeWSL: boolean;
+  checkAppUpdates: boolean;
   collapsed: boolean;
 };
 
@@ -24,12 +25,13 @@ export function readPreferences(
     language: "system",
     theme: legacy === "dark" || legacy === "light" ? legacy : "system",
     includeWSL: true,
+    checkAppUpdates: true,
     collapsed: false,
   };
   try {
     const saved = JSON.parse(storage.getItem(preferencesKey) ?? "null");
     if (!saved || typeof saved !== "object") return defaults;
-    const flag = (key: "includeWSL" | "collapsed") =>
+    const flag = (key: "includeWSL" | "checkAppUpdates" | "collapsed") =>
       typeof saved[key] === "boolean" ? saved[key] : defaults[key];
     return {
       language:
@@ -41,6 +43,7 @@ export function readPreferences(
         ? saved.theme
         : defaults.theme,
       includeWSL: flag("includeWSL"),
+      checkAppUpdates: flag("checkAppUpdates"),
       collapsed: flag("collapsed"),
     };
   } catch {

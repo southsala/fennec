@@ -1,6 +1,6 @@
-import { version, license } from "../../../mygo.json";
+import { version } from "../../../mygo.json";
 import { useI18n } from "@/i18n";
-import { ThemeOption, Banner } from "@/components/shared/visuals";
+import { ThemeOption } from "@/components/shared/visuals";
 import {
   ChevronDown,
   Monitor,
@@ -33,8 +33,7 @@ import {
   Dialog,
   DialogPopup,
   DialogTrigger,
-  DialogTitle,
-  DialogDescription,
+  type DialogCreateHandle,
 } from "@/components/ui/dialog";
 import { SupportedTools } from "@/features/managers/details";
 import type { Tool } from "@/mygo";
@@ -222,6 +221,7 @@ function RunBehavior({
 }
 
 export function SettingsPage({
+  about,
   desktop,
   prefs,
   change,
@@ -229,6 +229,7 @@ export function SettingsPage({
   tools,
   rows,
 }: {
+  about: ReturnType<typeof DialogCreateHandle>;
   desktop: DesktopControls;
   prefs: Preferences;
   change: (patch: Partial<Preferences>) => void;
@@ -333,38 +334,14 @@ export function SettingsPage({
             <SupportedTools tools={tools} rows={rows} />
           </DialogPopup>
         </Dialog>
-        <Dialog>
-          <DialogTrigger className="settings-row hover:bg-muted">
-            <span className="visual-icon">
-              <Info />
-            </span>
-            {t("关于 Fennec")}
-            <span className="ml-auto text-muted-foreground">v{version}</span>
-            <ChevronRight size={16} />
-          </DialogTrigger>
-          <DialogPopup className="max-w-lg overflow-hidden">
-            <Banner>
-              <DialogTitle>Fennec</DialogTitle>
-              <DialogDescription className="mt-2 text-balance">
-                {t("管理 Windows、WSL、macOS 和 Linux 中的软件包与开发工具。")}
-              </DialogDescription>
-            </Banner>
-            <div className="flex justify-between gap-3 p-6 text-sm">
-              {[
-                [t("当前版本"), version],
-                [t("作者"), "@southsala"],
-                [t("许可证"), license],
-              ].map(([label, v]) => (
-                <div key={label}>
-                  <p className="mb-1 text-caption text-muted-foreground">
-                    {label}
-                  </p>
-                  <strong className="select-text">{v}</strong>
-                </div>
-              ))}
-            </div>
-          </DialogPopup>
-        </Dialog>
+        <DialogTrigger handle={about} className="settings-row hover:bg-muted">
+          <span className="visual-icon">
+            <Info />
+          </span>
+          {t("关于 Fennec")}
+          <span className="ml-auto text-muted-foreground">v{version}</span>
+          <ChevronRight size={16} />
+        </DialogTrigger>
       </footer>
     </div>
   );

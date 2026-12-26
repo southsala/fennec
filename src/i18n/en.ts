@@ -9,6 +9,25 @@ export const english = {
   "{interval}检查一次，不发送通知。": "{interval} · Notifications off.",
   "仅在前台检查更新。": "Updates are checked only in the foreground.",
   "关于 Fennec": "About Fennec",
+  "自动检查 Fennec 更新": "Check for Fennec updates automatically",
+  "每天通过 GitHub 检查一次正式版，不自动安装。":
+    "Check GitHub daily for stable releases. Installation is manual.",
+  检查更新: "Check for updates",
+  "正在检查 Fennec 更新…": "Checking for Fennec updates…",
+  "Fennec 已是最新版本。": "Fennec is up to date.",
+  "GitHub 上暂无 Fennec 正式版。":
+    "Fennec has no stable release on GitHub yet.",
+  "无法检查 Fennec 更新，请稍后重试。":
+    "Could not check for Fennec updates. Try again later.",
+  "Fennec v{version} 可用": "Fennec v{version} is available",
+  "前往 GitHub 查看更新说明和下载文件。":
+    "See GitHub for release notes and downloads.",
+  查看更新: "View update",
+  稍后提醒: "Remind me later",
+  跳过此版本: "Skip this version",
+  "在 GitHub 下载": "Download on GitHub",
+  "更新检查仅在桌面应用中可用。":
+    "Update checks are available in the desktop app.",
   "管理 Windows、WSL、macOS 和 Linux 中的软件包与开发工具。":
     "Manage packages and development tools on Windows, WSL, macOS, and Linux.",
   已检测: "Detected",

@@ -56,6 +56,12 @@ Fennec 是一款桌面应用，让你通过本机已有的包管理器，集中�
 
 在 macOS 上，管理商店应用前请先登录 Mac App Store。若缺少 mas，可通过 Homebrew 运行 `brew install mas` 安装，然后重新扫描。大多数包管理器本身需通过原安装渠道更新。
 
+## Fennec 自身更新提醒
+
+在 **设置 → 关于 Fennec → 检查更新** 中可手动检查应用新版本。默认情况下，Fennec 在窗口处于前台时每 24 小时检查一次 [GitHub Releases](https://github.com/southsala/fennec/releases) 上的正式版，也可在这里关闭自动检查。应用更新提醒与包管理器、软件包的更新检查相互独立。
+
+点击 **查看更新** 可阅读更新说明，并在浏览器中打开对应版本的下载页。**稍后提醒** 会将下次自动检查推迟 24 小时，**跳过此版本** 只对该版本生效。手动检查不受这两项设置影响。检查时无需登录 GitHub 或配置 Token。若 GitHub API 限流，Fennec 会通过最新发布链接获取版本号，完整说明可在 GitHub 查看。Fennec 不会自动下载或安装应用更新。
+
 ## 命令行
 
 运行 `go run ./cmd/fennec` 可执行只读扫描，结果以 JSON 输出，不受桌面端设置影响。Windows 上可用 `go run ./cmd/fennec -host-only` 跳过 WSL。

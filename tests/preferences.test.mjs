@@ -17,6 +17,7 @@ test("new settings retain automatic detection and migrate explicit themes", () =
     language: "system",
     theme: "system",
     includeWSL: true,
+    checkAppUpdates: true,
     collapsed: false,
   });
   assert.equal(read(null, "dark").theme, "dark");
@@ -28,6 +29,7 @@ test("discard obsolete settings and retain supported preferences", () => {
     language: "en",
     theme: "dark",
     includeWSL: false,
+    checkAppUpdates: false,
     collapsed: true,
   };
   assert.deepEqual(
