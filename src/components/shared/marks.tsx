@@ -75,7 +75,7 @@ export function SystemMark({
   env: Environment;
   fallback?: React.ReactNode;
 }) {
-  if (!env.wsl && env.name === "macOS") return fallback;
+  if (!env.wsl && env.name !== "Windows") return fallback;
   const distro = /^(ubuntu|debian|fedora|arch)(?:linux)?(?:[-_. ]|$)/i.exec(
     env.name,
   );

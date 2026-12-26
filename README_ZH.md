@@ -6,7 +6,7 @@
   <img src="resources/icon.png" alt="Fennec 大耳狐" width="128">
 </p>
 
-Fennec 是一款桌面应用，让你通过本机已有的包管理器，集中管理 Windows、WSL 和 macOS 中的软件包。
+Fennec 是一款桌面应用，让你通过本机已有的包管理器，集中管理 Windows、WSL、macOS 和 Linux 中的软件包。
 
 - 查看各环境中已安装的软件包和可用更新。
 - 排查重复安装，确认 `PATH` 中优先使用的版本。
@@ -25,6 +25,7 @@ Fennec 是一款桌面应用，让你通过本机已有的包管理器，集中�
 | Windows x64 | WinGet、Scoop、Chocolatey | 需要 WebView2 运行时。开启系统托盘后，可在后台检查 Windows 软件包更新。 |
 | WSL | APT、DNF、Pacman | 通过 Windows 桌面端管理各发行版。扫描时可能启动已停止的发行版。 |
 | macOS（Apple Silicon 和 Intel） | Homebrew、mas 7 及以上 | 安装、更新或卸载 Homebrew Cask 和 Mac App Store 应用时，Fennec 会打开终端。 |
+| Linux x64 | APT、DNF、Pacman、RPM | 需要 GTK 4.14 及以上、WebKitGTK 6.0 和 xdg-utils。Fennec 使用当前用户权限，不会自动提权。 |
 
 ## 包管理器支持
 
@@ -61,9 +62,17 @@ Fennec 是一款桌面应用，让你通过本机已有的包管理器，集中�
 
 ## 构建与发布
 
-提交拉取请求或推送到 `main` 时，[GitHub Actions](https://github.com/southsala/fennec/actions/workflows/ci.yml) 会在 Windows 和 macOS 上运行测试，并构建命令行工具和桌面应用。推送到 `main` 或手动运行后，可在运行页面下载 Windows x64 便携版和 macOS 通用版的 ZIP 包，保留 7 天。
+[GitHub Actions](https://github.com/southsala/fennec/actions/workflows/ci.yml) 使用公开仓库的免费标准运行器。提交拉取请求、推送到 `main` 或手动运行时，三个平台都会执行测试并构建命令行工具和桌面应用。推送到 `main` 或手动运行后，可在运行页面下载构建产物，保留 7 天。
 
-要[发布新版本](https://github.com/southsala/fennec/releases)，请推送与 `mygo.json`、`package.json` 和 `package-lock.json` 中版本号一致的标签，例如 `v0.1.0`。两个平台的构建都通过后，GitHub 会自动发布两个 ZIP 包和校验文件 `SHA256SUMS.txt`。
+| 平台 | 下载格式 | 对应系统上的本地构建命令 |
+| --- | --- | --- |
+| Windows x64 | NSIS 安装程序（.exe）、便携版 ZIP | `npm run build`，只需便携版时用 `npm run build:portable` |
+| macOS 通用版 | DMG、包含 Fennec.app 的 ZIP | `npm run build:mac` |
+| Linux x64 | DEB、RPM、TAR.GZ | `npm run build:linux` |
+
+本地构建前，请安装 `go.mod` 指定的 Go 版本和 Node.js 26.12.1，依次运行 `npm ci`、`npm run generate` 和 `npm test`。构建结果位于 `build/`，CI 还会将 Windows 便携版和 macOS 应用打包为 ZIP。Windows 版没有发布者签名，macOS 版采用临时签名、未经公证，系统可能提示风险或阻止打开。
+
+要[发布新版本](https://github.com/southsala/fennec/releases)，请推送与 `mygo.json`、`package.json` 和 `package-lock.json` 中版本号一致的正式版标签，例如 `v0.1.0`。三个平台的构建和文件检查全部通过后，GitHub 会自动发布七个文件和校验文件 `SHA256SUMS.txt`。推送分支或手动构建不会发布新版本。
 
 ## 许可证
 

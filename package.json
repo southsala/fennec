@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "mygo dev",
     "build": "mygo build",
-    "build:mac": "mygo build -platform darwin/universal -skip-dmg",
+    "build:mac": "mygo build -platform darwin/universal",
+    "build:linux": "mygo build -platform linux/amd64",
     "build:portable": "mygo build -skip-installer",
     "build:cli": "go build -trimpath -o build/cli/fennec.exe ./cmd/fennec",
     "postbuild:cli": "node -e \"for (const file of ['LICENSE', 'resources/THIRD-PARTY-NOTICES.txt']) require('node:fs').copyFileSync(file, 'build/cli/' + require('node:path').basename(file))\"",

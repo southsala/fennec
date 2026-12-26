@@ -41,17 +41,17 @@ func single(r Result, name string) (Installation, bool) {
 
 func route(r Result, name string, i Installation) (updateRoute, error) {
 	target := strings.ReplaceAll(i.Target, `\`, "/")
-	if !r.Env.WSL {
+	if r.Env.isWindows() {
 		target = strings.ToLower(target)
 	}
 	own := func(feed, cmd string) (updateRoute, error) {
 		return updateRoute{exe: i.Path, feed: feed, command: cmd}, nil
 	}
-	if name == "Scoop" && !r.Env.WSL {
+	if name == "Scoop" && r.Env.isWindows() {
 		return own(scoopFeed, "scoop update")
 	}
 	// Invoke the owning manager, never a blanket upgrade of all its packages.
-	if !r.Env.WSL {
+	if r.Env.isWindows() {
 		if scoop, ok := single(r, "Scoop"); ok {
 			root := strings.ToLower(filepath.ToSlash(filepath.Dir(filepath.Dir(scoop.Path))))
 			for _, pkg := range []string{"mise", "uv", "bun", "deno", "pnpm", "yarn", "go", "rustup"} {
@@ -76,20 +76,20 @@ func route(r Result, name string, i Installation) (updateRoute, error) {
 			return updateRoute{}, errors.New("请通过 mise 管理此安装位置")
 		}
 	}
-	if r.Env.isMac() || r.Env.WSL && !strings.HasPrefix(target, "/home/") && !strings.HasPrefix(target, "/root/") {
+	if r.Env.isMac() || r.Env.isLinux() && !strings.HasPrefix(target, "/home/") && !strings.HasPrefix(target, "/root/") {
 		return updateRoute{}, errors.New("系统或其他渠道管理的工具，请通过原安装渠道更新")
 	}
-	if !r.Env.WSL && (strings.Contains(target, "/scoop/") || strings.Contains(target, "/windowsapps/") || strings.Contains(target, "/chocolatey/") || strings.Contains(target, "/winget/") || strings.Contains(target, "/program files/")) {
+	if r.Env.isWindows() && (strings.Contains(target, "/scoop/") || strings.Contains(target, "/windowsapps/") || strings.Contains(target, "/chocolatey/") || strings.Contains(target, "/winget/") || strings.Contains(target, "/program files/")) {
 		return updateRoute{}, errors.New("请通过原安装渠道更新此工具")
 	}
 	switch name {
 	case "npm":
 		return own("https://registry.npmjs.org/npm/latest", "npm install --global npm@{version} --engine-strict --ignore-scripts --no-audit --no-fund")
 	case "pip":
-		if r.Env.WSL && strings.Contains(target, "/mise/installs/python/") {
+		if r.Env.isLinux() && strings.Contains(target, "/mise/installs/python/") {
 			return updateRoute{exe: i.Target, feed: pipFeed, command: "pip install --disable-pip-version-check --upgrade pip=={version}"}, nil
 		}
-		if !r.Env.WSL && strings.HasSuffix(target, "/python.exe") && strings.Contains(i.Arguments, "-m pip") {
+		if r.Env.isWindows() && strings.HasSuffix(target, "/python.exe") && strings.Contains(i.Arguments, "-m pip") {
 			return updateRoute{exe: i.Target, feed: pipFeed, command: "python -I -m pip install --disable-pip-version-check --upgrade pip=={version}"}, nil
 		}
 	case "pnpm":
@@ -176,7 +176,7 @@ func queryLatest(ctx context.Context, env Environment, i Installation, source up
 			return "", err
 		}
 		match := strings.EqualFold(filepath.Clean(prefix), filepath.Dir(i.Target))
-		if env.WSL {
+		if env.isLinux() {
 			match = i.Target == strings.TrimRight(prefix, "/")+"/lib/node_modules/npm/bin/npm-cli.js"
 		}
 		if !match {

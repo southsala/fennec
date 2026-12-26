@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        os: [windows-latest, macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -34,16 +34,22 @@ jobs:
         with:
           node-version: '26.12.1'
           cache: npm
-      - name: Check release version
-        if: github.ref_type == 'tag'
+      - name: Check application and tag versions
         shell: bash
         run: |
-          node --input-type=commonjs -e '
-            for (const file of ["./package.json", "./package-lock.json", "./mygo.json"]) {
-              if ("v" + require(file).version !== process.env.GITHUB_REF_NAME) {
-                throw new Error(file + " version does not match the tag");
-              }
-            }'
+          node --input-type=commonjs <<'JS'
+          const { version } = require("./mygo.json");
+          const lock = require("./package-lock.json");
+          if (!/^(0|[1-9]\d{0,8})(\.(0|[1-9]\d{0,8})){2}$/.test(version) ||
+              [require("./package.json").version, lock.version, lock.packages[""].version].some(v => v !== version)) {
+            throw new Error("Expected the same stable version in mygo.json, package.json and package-lock.json");
+          }
+          if (process.env.GITHUB_REF_TYPE === "tag" && process.env.GITHUB_REF_NAME !== "v" + version) {
+            throw new Error("Tag does not match the application version");
+          }
+          require("node:fs").appendFileSync(process.env.GITHUB_ENV, "VERSION=" + version + "\n");
+          JS
+          mkdir release
       - run: npm ci
       - run: npm run generate
       - name: Check committed MyGo bindings
@@ -51,29 +57,79 @@ jobs:
       - run: npm test
       - name: Build CLI
         run: go build ./cmd/fennec
-      - name: Build Windows portable app
+      - name: Build Windows x64 installer and portable ZIP
         if: runner.os == 'Windows'
         run: |
-          npm run build:portable
+          npm run build
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          Compress-Archive -Path build/windows-amd64/* -DestinationPath Fennec-windows-x64.zip
-      - name: Build universal macOS app
+          $dir = 'build/windows-amd64'
+          Copy-Item -LiteralPath "$dir/fennec-setup-$env:VERSION-amd64.exe" -Destination release
+          $files = Get-Content -LiteralPath "$dir/.mygo-files" | ForEach-Object { Join-Path $dir $_ }
+          Compress-Archive -LiteralPath $files -DestinationPath release/Fennec-windows-x64.zip
+      - name: Build universal macOS DMG and ZIP
         if: runner.os == 'macOS'
         run: |
           npm run build:mac
-          ditto -c -k --keepParent build/darwin-universal/Fennec.app Fennec-macos-universal.zip
+          app=build/darwin-universal/Fennec.app
+          lipo "$app/Contents/MacOS/Fennec" -verify_arch arm64 x86_64
+          codesign --verify --deep --strict "$app"
+          hdiutil verify "build/darwin-universal/fennec-$VERSION.dmg"
+          cp "build/darwin-universal/fennec-$VERSION.dmg" release/
+          ditto -c -k --keepParent "$app" release/Fennec-macos-universal.zip
+      - name: Build Linux x64 DEB, RPM and tarball
+        if: runner.os == 'Linux'
+        run: |
+          npm run build:linux
+          dir=build/linux-amd64
+          cp "$dir/fennec_${VERSION}_amd64.deb" "$dir/fennec-$VERSION-1.x86_64.rpm" \
+            "$dir/fennec-$VERSION-linux-amd64.tar.gz" release/
+          dpkg-deb -x release/*.deb "$RUNNER_TEMP/deb"
+          test -x "$RUNNER_TEMP/deb/opt/fennec/fennec"
+          tar -xOzf release/*.tar.gz fennec | cmp - "$RUNNER_TEMP/deb/opt/fennec/fennec"
+          file release/*.rpm | grep 'RPM'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: github.event_name != 'pull_request'
         with:
           name: desktop-${{ runner.os }}
-          path: Fennec-*.zip
+          path: release/
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
 
+  verify:
+    name: Verify seven packages and generate checksums
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: desktop-*
+          merge-multiple: true
+      - name: Check release contents
+        run: |
+          version=$(dpkg-deb -f ./*.deb Version)
+          files=(
+            "fennec-setup-$version-amd64.exe" Fennec-windows-x64.zip
+            "fennec-$version.dmg" Fennec-macos-universal.zip
+            "fennec_${version}_amd64.deb" "fennec-$version-1.x86_64.rpm" "fennec-$version-linux-amd64.tar.gz"
+          )
+          for asset in "${files[@]}"; do test -s "$asset"; done
+          unzip -tq Fennec-windows-x64.zip Fennec.exe LICENSE THIRD-PARTY-NOTICES.txt
+          test "$(unzip -Z1 Fennec-windows-x64.zip '*.exe')" = Fennec.exe
+          unzip -tq Fennec-macos-universal.zip Fennec.app/Contents/MacOS/Fennec
+          sha256sum "${files[@]}" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: desktop-checksums
+          path: SHA256SUMS.txt
+          retention-days: 7
+
   release:
     name: Publish GitHub Release
-    needs: check
+    needs: verify
     if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -84,11 +140,12 @@ jobs:
         with:
           pattern: desktop-*
           merge-multiple: true
-      - name: Publish both packages with checksums
+      - name: Publish verified packages with checksums
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sha256sum Fennec-windows-x64.zip Fennec-macos-universal.zip > SHA256SUMS.txt
+          sha256sum --strict --check SHA256SUMS.txt
+          mapfile -t files < <(cut -c 67- SHA256SUMS.txt)
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
             --verify-tag --generate-notes --title "Fennec $GITHUB_REF_NAME" \
-            Fennec-windows-x64.zip Fennec-macos-universal.zip SHA256SUMS.txt
+            "${files[@]}" SHA256SUMS.txt

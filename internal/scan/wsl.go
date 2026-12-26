@@ -6,7 +6,29 @@ import (
 	"strings"
 )
 
+// Native Linux and WSL share a shell protocol. Preserve the catalog index
+// even for unavailable tools, since the shell reports matches by index.
+func linuxDiscoveryArgs(env Environment) []string {
+	args := []string{linuxDiscover, "fennec"}
+	for _, t := range Catalog {
+		aliases := t.Commands
+		if !t.available(env) {
+			aliases = ""
+		}
+		args = append(args, aliases)
+	}
+	return args
+}
+
 // Pass paths as positional arguments, never interpolate them into shell code.
+func linuxCommandArgs(path string, args []string, online bool) []string {
+	script := linuxProbe
+	if online {
+		script = linuxUpdate
+	}
+	return append([]string{script, "fennec", path}, args...)
+}
+
 const linuxUpdate = `
 export NO_COLOR=1 MISE_NOT_FOUND_AUTO_INSTALL=0 GIT_TERMINAL_PROMPT=0 npm_config_update_notifier=false PIP_NO_INPUT=1
 export PATH="${1%/*}:$PATH"
@@ -96,5 +118,5 @@ func parseLinux(raw string) ([]candidate, error) {
 		found = append(found, candidate{tool: k, path: fields[2], canonical: fields[3], onPath: fields[1] == "1", debPackage: fields[4] == "1"})
 		data = fields[5]
 	}
-	return nil, errors.New("WSL 返回的路径信息不完整。")
+	return nil, errors.New("Linux 返回的路径信息不完整。")
 }

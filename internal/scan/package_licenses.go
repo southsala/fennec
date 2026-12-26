@@ -61,7 +61,7 @@ func readModuleLicenses(ctx context.Context, env Environment, root string, items
 			return
 		}
 		root = filepath.Join(`\\wsl.localhost`, env.Name, filepath.Clean(root))
-	} else if !filepath.IsAbs(root) || !env.isMac() && len(filepath.VolumeName(root)) != 2 {
+	} else if !filepath.IsAbs(root) || env.isWindows() && len(filepath.VolumeName(root)) != 2 {
 		return
 	}
 	ctx, cancel := context.WithTimeout(ctx, 1500*time.Millisecond)

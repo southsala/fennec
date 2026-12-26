@@ -9,8 +9,8 @@ export const english = {
   "{interval}检查一次，不发送通知。": "{interval} · Notifications off.",
   "仅在前台检查更新。": "Updates are checked only in the foreground.",
   "关于 Fennec": "About Fennec",
-  "管理 Windows、WSL 和 macOS 中的软件包与开发工具。":
-    "Manage packages and development tools on Windows, WSL, and macOS.",
+  "管理 Windows、WSL、macOS 和 Linux 中的软件包与开发工具。":
+    "Manage packages and development tools on Windows, WSL, macOS, and Linux.",
   已检测: "Detected",
   未检测到: "Not detected",
   "{count} 个软件包": "{count} packages",
@@ -385,7 +385,10 @@ export const english = {
   "Ruby 默认组件": "Default Ruby component",
   "Rust 工具链": "Rust toolchains",
   "WSL 扫描超时或已取消": "WSL scan timed out or was canceled",
-  "WSL 返回的路径信息不完整。": "WSL returned incomplete path information.",
+  "Linux 返回的路径信息不完整。": "Linux returned incomplete path information.",
+  "Linux 扫描超时或已取消": "Linux scan timed out or was canceled",
+  "Linux 不支持 WSL": "WSL is unavailable on Linux",
+  无法确定用户主目录: "Cannot determine the home directory",
   "mise 当前选择的版本与扫描结果不一致":
     "The version selected by mise differs from the scan results",
   "npm 全局目录与当前安装不一致，请通过 Node.js 安装渠道更新":
@@ -464,8 +467,8 @@ export const english = {
   已设为默认版本: "Set as default version",
   "已读取本地列表，未能检查更新":
     "Loaded local packages but could not check for updates",
-  "当前 WSL 用户权限不足，Fennec 不会自动提权":
-    "The WSL user lacks permissions. Fennec does not elevate privileges automatically.",
+  "当前用户权限不足，Fennec 不会自动提权":
+    "Insufficient permissions. Fennec does not elevate privileges automatically.",
   当前渠道暂无新版本: "No new version on this channel",
   "当前版本正在使用。请先将其他版本设为默认，并检查项目中的版本固定设置。":
     "This version is in use. Make another version the default and check the version pinned in the project.",

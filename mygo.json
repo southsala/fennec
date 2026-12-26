@@ -5,6 +5,12 @@
   "copyright": "© 2026 southsala",
   "license": "MIT",
   "resources": ["LICENSE"],
+  "linux": {
+    "formats": ["deb", "rpm"],
+    "comment": "Manage packages and development tools",
+    "categories": ["Development", "Utility"],
+    "depends": { "deb": ["xdg-utils"], "rpm": ["xdg-utils"] }
+  },
   "devUrl": "http://localhost:5173",
   "devCommand": "npm run dev:web",
   "buildCommand": "npm run build:web",

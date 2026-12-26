@@ -21,7 +21,7 @@ func packageLocation(env scan.Environment, location string) (string, error) {
 		}
 		return filepath.Join("\\\\wsl.localhost", env.Name, filepath.Clean(location)), nil
 	}
-	if runtime.GOOS == "darwin" {
+	if runtime.GOOS != "windows" {
 		if !filepath.IsAbs(location) {
 			return "", invalid
 		}
@@ -50,8 +50,11 @@ func (d *Desktop) OpenPackageFolder(id, location string) error {
 		dir = filepath.Dir(dir)
 	}
 	opener := filepath.Join(os.Getenv("SystemRoot"), "explorer.exe")
-	if runtime.GOOS == "darwin" {
+	switch runtime.GOOS {
+	case "darwin":
 		opener = "/usr/bin/open"
+	case "linux":
+		opener = "xdg-open"
 	}
 	cmd := exec.Command(opener, dir)
 	if err := cmd.Start(); err != nil {

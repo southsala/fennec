@@ -279,7 +279,7 @@ export function diagnosis(row: Row) {
       reason: "命令不在 PATH 中",
       action: "如何修复",
       retry: false,
-      advice: row.env.wsl
+      advice: row.env.wsl || row.env.name === "Linux"
         ? `在 ${row.env.name} 中确认下方的安装路径，将需要的命令所在目录加入该发行版的 PATH，再重新检测。`
         : row.env.name === "macOS"
           ? "请检查命令路径。Fennec 会搜索 PATH、/opt/homebrew/bin 和 /usr/local/bin。"

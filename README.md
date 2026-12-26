@@ -6,7 +6,7 @@
   <img src="resources/icon.png" alt="Fennec" width="128">
 </p>
 
-Fennec is a desktop app for managing packages on Windows, WSL, and macOS. It uses the package managers already installed on your machine.
+Fennec is a desktop app for managing packages on Windows, WSL, macOS, and Linux. It uses the package managers already installed on your machine.
 
 - Browse installed packages and available updates across environments.
 - Find duplicate installations and see which version takes precedence on `PATH`.
@@ -25,6 +25,7 @@ Fennec is a desktop app for managing packages on Windows, WSL, and macOS. It use
 | Windows x64 | WinGet, Scoop, Chocolatey | Requires WebView2. The system tray supports background update checks for Windows packages. |
 | WSL | APT, DNF, Pacman | Manage distributions from the Windows app. Scanning can start stopped distributions. |
 | macOS (Apple Silicon and Intel) | Homebrew, mas 7+ | Fennec opens Terminal for changes to Homebrew casks and Mac App Store apps. |
+| Linux x64 | APT, DNF, Pacman, RPM | Requires GTK 4.14+, WebKitGTK 6.0, and xdg-utils. Fennec runs as the current user and does not elevate privileges. |
 
 ## Package manager support
 
@@ -61,9 +62,17 @@ Run `go run ./cmd/fennec` for a read-only scan that prints JSON independently of
 
 ## Builds and releases
 
-[GitHub Actions](https://github.com/southsala/fennec/actions/workflows/ci.yml) runs tests and builds the CLI and desktop app on Windows and macOS for pull requests and pushes to `main`. Pushes to `main` and manual runs also provide Windows x64 and universal macOS ZIP files for seven days.
+[GitHub Actions](https://github.com/southsala/fennec/actions/workflows/ci.yml) uses standard GitHub-hosted runners for this public repository. Pull requests, pushes to `main`, and manual runs test and build the CLI and desktop app on all three platforms. The artifacts from `main` and manual runs are available for seven days.
 
-To publish a [release](https://github.com/southsala/fennec/releases), push a tag such as `v0.1.0` matching the version in `mygo.json`, `package.json` and `package-lock.json`. Once both builds pass, GitHub publishes the two ZIP files and `SHA256SUMS.txt`.
+| Platform | Downloads | Local build on that platform |
+| --- | --- | --- |
+| Windows x64 | NSIS installer (.exe), portable ZIP | `npm run build` or `npm run build:portable` to skip the installer |
+| macOS universal | DMG, ZIP containing Fennec.app | `npm run build:mac` |
+| Linux x64 | DEB, RPM, TAR.GZ | `npm run build:linux` |
+
+For a local build, install the Go version in `go.mod` and Node.js 26.12.1, then run `npm ci`, `npm run generate`, and `npm test`. The build commands write to `build/`. CI also packages the Windows app and macOS bundle as ZIP files. Windows builds lack a publisher signature and macOS builds use ad hoc signing without notarization. Your OS may display a warning or block the app.
+
+To publish a [release](https://github.com/southsala/fennec/releases), push a stable tag such as `v0.1.0` matching the version in `mygo.json`, `package.json`, and `package-lock.json`. After all three builds and package checks pass, GitHub publishes the seven files and `SHA256SUMS.txt`. Branch builds and manual runs never publish a release.
 
 ## License
 

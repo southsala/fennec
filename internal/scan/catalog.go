@@ -13,14 +13,16 @@ type Tool struct {
 	Args     string `json:"args"`
 }
 
-func (e Environment) isMac() bool { return !e.WSL && e.Name == "macOS" }
+func (e Environment) isMac() bool     { return !e.WSL && e.Name == "macOS" }
+func (e Environment) isLinux() bool   { return e.WSL || e.Name == "Linux" }
+func (e Environment) isWindows() bool { return !e.isLinux() && !e.isMac() }
 
 func (t Tool) available(e Environment) bool {
 	switch t.Category {
 	case "Windows":
-		return !e.WSL && !e.isMac()
+		return e.isWindows()
 	case "Linux":
-		return e.WSL
+		return e.isLinux()
 	case "macOS":
 		return e.isMac()
 	}

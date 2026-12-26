@@ -266,7 +266,7 @@ func ReadPackageInfo(ctx context.Context, r Result, manager, id, version string)
 			return info, errPackageFormat
 		}
 		interpreter := dir + "\\" + id + "\\Scripts\\python.exe"
-		if r.Env.WSL || r.Env.isMac() {
+		if !r.Env.isWindows() {
 			interpreter = dir + "/" + id + "/bin/python"
 		}
 		raw, err = s.read(ctx, "pip", "show", "--offline", "--python", interpreter, id)

@@ -113,7 +113,7 @@ func (d *Desktop) start() {
 		}
 	}
 	titleBar := mygo.TitleBarHidden
-	if runtime.GOOS == "darwin" {
+	if runtime.GOOS != "windows" {
 		titleBar = mygo.TitleBarDefault
 	}
 	w := mygo.NewWindow(mygo.WindowOptions{
@@ -191,7 +191,7 @@ func (d *Desktop) renderTray() {
 	}
 	d.tray.SetMenu(mygo.NewMenu([]*mygo.MenuItem{
 		item(label("打开主窗口", "Open Fennec"), ""), mygo.Separator(),
-		item(label("检查更新", "Check for updates"), "refresh"), item(packages, "packages"), mygo.Separator(),
+		item(label("检查软件包更新", "Check for package updates"), "refresh"), item(packages, "packages"), mygo.Separator(),
 		item(label("设置", "Settings"), "settings"),
 		{Label: label("退出", "Quit"), Disabled: d.busy, Click: func(*mygo.MenuItem, *mygo.Window) { mygo.App.Quit() }},
 	}))

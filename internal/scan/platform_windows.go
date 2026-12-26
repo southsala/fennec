@@ -74,14 +74,8 @@ func Environments(ctx context.Context) Inventory {
 func linuxCandidates(ctx context.Context, name string) ([]candidate, error) {
 	ctx, cancel := context.WithTimeout(ctx, 25*time.Second)
 	defer cancel()
-	args := []string{"--distribution", name, "--cd", "~", "--exec", "/bin/sh", "-lc", linuxDiscover, "fennec"}
-	for _, t := range Catalog {
-		aliases := t.Commands
-		if !t.available(Environment{WSL: true}) {
-			aliases = ""
-		}
-		args = append(args, aliases)
-	}
+	args := []string{"--distribution", name, "--cd", "~", "--exec", "/bin/sh", "-lc"}
+	args = append(args, linuxDiscoveryArgs(Environment{WSL: true})...)
 	cmd := exec.CommandContext(ctx, wslExe(), args...)
 	hideWindow(cmd)
 	out, err := cmd.Output()
@@ -220,12 +214,8 @@ func miseTarget(name string) string {
 
 func toolCommand(ctx context.Context, env Environment, path string, args []string, online bool) (*exec.Cmd, error) {
 	if env.WSL {
-		script := linuxProbe
-		if online {
-			script = linuxUpdate
-		}
-		argv := []string{"--distribution", env.Name, "--cd", "~", "--exec", "/bin/sh", "-lc", script, "fennec", path}
-		return exec.CommandContext(ctx, wslExe(), append(argv, args...)...), nil
+		argv := []string{"--distribution", env.Name, "--cd", "~", "--exec", "/bin/sh", "-lc"}
+		return exec.CommandContext(ctx, wslExe(), append(argv, linuxCommandArgs(path, args, online)...)...), nil
 	}
 	var cmd *exec.Cmd
 	switch strings.ToLower(filepath.Ext(path)) {

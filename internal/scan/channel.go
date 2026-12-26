@@ -9,7 +9,7 @@ func installChannel(env Environment, name string, c candidate) []string {
 	if target == "" {
 		target = c.path
 	}
-	if !env.WSL && !env.isMac() {
+	if env.isWindows() {
 		target = strings.ToLower(strings.ReplaceAll(target, "\\", "/"))
 	}
 	has := func(dir string) bool { return strings.Contains(target, dir) }
@@ -19,22 +19,22 @@ func installChannel(env Environment, name string, c candidate) []string {
 		chain = []string{"mise"}
 	case has("/.asdf/installs/"):
 		chain = []string{"asdf"}
-	case !env.WSL && name == "WinGet" && strings.HasSuffix(target, "/microsoft/windowsapps/winget.exe"):
+	case env.isWindows() && name == "WinGet" && strings.HasSuffix(target, "/microsoft/windowsapps/winget.exe"):
 		chain = []string{"App Installer"}
-	case !env.WSL && (has("/scoop/apps/") || has("/scoop/shims/")):
+	case env.isWindows() && (has("/scoop/apps/") || has("/scoop/shims/")):
 		chain = []string{"Scoop"}
-	case !env.WSL && (has("/chocolatey/bin/") || has("/chocolatey/lib/")):
+	case env.isWindows() && (has("/chocolatey/bin/") || has("/chocolatey/lib/")):
 		chain = []string{"Chocolatey"}
-	case !env.WSL && (has("/winget/packages/") || has("/winget/links/")):
+	case env.isWindows() && (has("/winget/packages/") || has("/winget/links/")):
 		chain = []string{"WinGet"}
-	case env.WSL && c.debPackage:
+	case env.isLinux() && c.debPackage:
 		if name == "APT" || name == "DPKG" {
 			return []string{"系统包"}
 		}
 		chain = []string{"APT"}
-	case env.isMac() && has("/Cellar/"), env.WSL && (has("/.linuxbrew/") || has("/Homebrew/Cellar/")):
+	case env.isMac() && has("/Cellar/"), env.isLinux() && (has("/.linuxbrew/") || has("/Homebrew/Cellar/")):
 		chain = []string{"Homebrew"}
-	case env.WSL && strings.HasPrefix(target, "/nix/store/"):
+	case env.isLinux() && strings.HasPrefix(target, "/nix/store/"):
 		chain = []string{"Nix"}
 	case has("/.rustup/toolchains/"):
 		chain = []string{"rustup"}

@@ -279,8 +279,8 @@ func (s packageSource) execute(ctx context.Context, req PackageRequest) (string,
 	runCtx, cancel := context.WithTimeout(ctx, 5*time.Minute)
 	defer cancel()
 	if err = runPackageCommand(runCtx, s, exe, argv); err != nil {
-		if s.env.WSL && (strings.Contains(err.Error(), "Permission denied") || strings.Contains(err.Error(), "are you root")) {
-			return "", errors.New("当前 WSL 用户权限不足，Fennec 不会自动提权")
+		if s.env.isLinux() && (strings.Contains(err.Error(), "Permission denied") || strings.Contains(err.Error(), "are you root")) {
+			return "", errors.New("当前用户权限不足，Fennec 不会自动提权")
 		}
 		return "", err
 	}
@@ -379,7 +379,7 @@ func (s packageSource) archiveGo(ctx context.Context, p PackageEntry) (string, e
 		}
 	} else {
 		matches := strings.EqualFold(filepath.Join(dir, name+".exe"), p.Location)
-		if s.env.isMac() {
+		if !s.env.isWindows() {
 			matches = filepath.Join(dir, name) == p.Location
 		}
 		if !matches {

@@ -323,7 +323,10 @@ function ActionPreview({ item }: { item: Item }) {
                       aria-hidden
                       className="select-none font-mono font-bold"
                     >
-                      {item.source.env.wsl ? "$" : ">"}
+                      {item.source.env.name === "Windows" &&
+                      !item.source.env.wsl
+                        ? ">"
+                        : "$"}
                     </span>
                     <CommandLine value={value} />
                   </div>

@@ -346,7 +346,7 @@ export function SettingsPage({
             <Banner>
               <DialogTitle>Fennec</DialogTitle>
               <DialogDescription className="mt-2 text-balance">
-                {t("管理 Windows、WSL 和 macOS 中的软件包与开发工具。")}
+                {t("管理 Windows、WSL、macOS 和 Linux 中的软件包与开发工具。")}
               </DialogDescription>
             </Banner>
             <div className="flex justify-between gap-3 p-6 text-sm">
